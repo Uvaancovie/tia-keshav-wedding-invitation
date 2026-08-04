@@ -1,0 +1,273 @@
+import { Guest, MenuCategory, WeddingTimelineEvent, GalleryPhoto } from '../types';
+
+export const WEDDING_DETAILS = {
+  bride: 'Tia',
+  groom: 'Keshav',
+  date: '2027-02-13',
+  dateFormatted: 'Saturday, 13 February 2027',
+  rsvpDeadline: '01 October',
+  rsvpDeadlineISO: '2026-10-01',
+  venues: {
+    ceremony: {
+      name: 'Salt Rock Hotel',
+      event: 'Ceremony & Canapés',
+      time: '12:30 PM',
+      address: 'Basil Hulett Drive, Salt Rock, Dolphin Coast, 4391, South Africa',
+      googleMapsUrl: 'https://maps.google.com/?q=Salt+Rock+Hotel+Dolphin+Coast+South+Africa',
+      details: 'Outdoor ceremony overlooking the beach lawn with canapés served on the terrace.',
+    },
+    reception: {
+      name: 'Salt Rock Country Club',
+      event: 'Wedding Reception & Dinner',
+      time: '15:30 PM',
+      address: 'Salt Rock Country Club, Salt Rock, 4391, South Africa',
+      googleMapsUrl: 'https://maps.google.com/?q=Salt+Rock+Country+Club+South+Africa',
+      details: 'Indoors reception with banquet dinner, drinks, and evening dancing.',
+    }
+  },
+  dressCode: {
+    title: 'Beach Chic & Elegant Semi-Formal',
+    ceremony: 'Outdoors overlooking the beach',
+    reception: 'Indoors in the main hall',
+    advice: 'Please dress accordingly for a coastal sea breeze during the ceremony and indoor celebration at night.'
+  },
+  rulesNotice: "Please don't bring in any outside food or drink into the venues. The venues strictly enforce this rule and we will be fined for outside items.",
+  accommodation: {
+    hotelName: 'Salt Rock Hotel',
+    offer: '10% discount for all rooms booked under the bridal party\'s name',
+    instructions: 'Mention "Tia & Keshav Wedding Party" when booking directly with hotel reservations.',
+    phone: '+27 32 525 5025',
+    email: 'reservations@saltrockhotel.co.za',
+    website: 'https://www.saltrockhotel.co.za'
+  }
+};
+
+export const DAY_TIMELINE: WeddingTimelineEvent[] = [
+  {
+    time: '12:30',
+    title: 'Wedding Ceremony',
+    description: 'Exchange of vows at Salt Rock Hotel outdoors overlooking the ocean.',
+    location: 'Salt Rock Hotel Beach Lawn',
+    icon: 'Heart'
+  },
+  {
+    time: '13:10',
+    title: 'Canapés & Drinks',
+    description: 'Refreshing coastal canapés & wedding toasts with garden & beach backdrop.',
+    location: 'Salt Rock Hotel Terrace',
+    icon: 'Wine'
+  },
+  {
+    time: '15:30',
+    title: 'Grand Reception Entry',
+    description: 'Welcoming guests to the indoor reception room at Salt Rock Country Club.',
+    location: 'Salt Rock Country Club Indoor Hall',
+    icon: 'Sparkles'
+  },
+  {
+    time: '17:00',
+    title: 'Wedding Feast & Dinner',
+    description: 'A sumptuous multi-course feast featuring local roasts, curries & desserts.',
+    location: 'Main Banquet Dining Hall',
+    icon: 'Utensils'
+  },
+  {
+    time: '22:30',
+    title: 'Venue Closing & Farewell',
+    description: 'Final dance and sparkling send-off for Tia and Keshav.',
+    location: 'Salt Rock Country Club',
+    icon: 'Moon'
+  }
+];
+
+export const MENU_OPTIONS: MenuCategory[] = [
+  {
+    category: 'Starters',
+    items: [
+      { name: 'Butternut Soup', description: 'Velvety roasted butternut soup served with fresh artisan herbs', isVegetarian: true },
+      { name: 'Greek Salad', description: 'Crisp feta, Kalamata olives, cucumbers, vine tomatoes & oregano dressing', isVegetarian: true }
+    ]
+  },
+  {
+    category: 'Roasts & Mains',
+    items: [
+      { name: 'Leg of Lamb', description: 'Slow-roasted succulent leg of lamb with rosemary jus' },
+      { name: 'Roast Chicken', description: 'Herb-crusted roasted chicken infused with lemon & garlic' },
+      { name: 'Chicken Curry', description: 'Traditional aromatic Durban-style chicken curry cooked with potatoes' },
+      { name: 'Lamb Biryani', description: 'Rich fragrant basmati rice cooked with spiced tender lamb & saffron' },
+      { name: 'Chicken Lasagne', description: 'Layered pasta sheet bake with savory minced chicken, béchamel & melted cheese' },
+      { name: 'Spinach and Feta Cannelloni', description: 'Baked pasta tubes stuffed with creamy spinach and feta in rich tomato salsa', isVegetarian: true }
+    ]
+  },
+  {
+    category: 'Vegetables & Starches',
+    items: [
+      { name: 'Roasted Baby Vegetables', description: 'Seasoned baby carrots, courgettes & peppers roasted to perfection', isVegetarian: true, isVegan: true },
+      { name: 'Rice with Vegetables', description: 'Fluffy steamed basmati rice folded with garden vegetables', isVegetarian: true, isVegan: true }
+    ]
+  },
+  {
+    category: 'Desserts',
+    items: [
+      { name: 'Chocolate Mousse', description: 'Decadent rich dark chocolate mousse topped with whipped cream' },
+      { name: 'Peppermint Tart', description: 'Classic South African caramelized mint chocolate crisp & coconut biscuit layer' },
+      { name: 'Panna Cotta', description: 'Silky vanilla bean panna cotta served with berry coulis' },
+      { name: 'Mud Pie', description: 'Fudgey dark chocolate mud pie with cocoa drizzle' },
+      { name: 'Malva Pudding', description: 'Warm traditional sweet apricot Malva sponge soaked in hot butter cream sauce' }
+    ]
+  }
+];
+
+export const INITIAL_GUESTS: Guest[] = [
+  {
+    id: 'g1',
+    name: 'Priya & Rahul Sharma',
+    email: 'priya.sharma@example.com',
+    phone: '+27 82 123 4567',
+    status: 'attending',
+    plusOneAllowed: true,
+    plusOneName: 'Rahul Sharma',
+    plusOneAttending: true,
+    menuSelection: {
+      starter: 'Butternut Soup',
+      main: 'Lamb Biryani',
+      dessert: 'Peppermint Tart'
+    },
+    plusOneMenuSelection: {
+      starter: 'Greek Salad',
+      main: 'Leg of Lamb',
+      dessert: 'Malva Pudding'
+    },
+    dietaryRequirements: 'Rahul is allergic to nuts',
+    message: 'We are so excited to celebrate with Tia and Keshav at Salt Rock!',
+    tableNumber: 'Table 1',
+    rsvpDate: '2026-08-01'
+  },
+  {
+    id: 'g2',
+    name: 'Aarav Patel',
+    email: 'aarav.patel@example.com',
+    phone: '+27 83 987 6543',
+    status: 'attending',
+    plusOneAllowed: false,
+    menuSelection: {
+      starter: 'Greek Salad',
+      main: 'Spinach and Feta Cannelloni',
+      dessert: 'Chocolate Mousse'
+    },
+    dietaryRequirements: 'Strictly Vegetarian',
+    message: 'Wishing you both a lifetime of happiness!',
+    tableNumber: 'Table 2',
+    rsvpDate: '2026-07-28'
+  },
+  {
+    id: 'g3',
+    name: 'Sarah & Michael Naidoo',
+    email: 'sarah.naidoo@example.com',
+    phone: '+27 84 555 1234',
+    status: 'pending',
+    plusOneAllowed: true,
+    plusOneName: 'Michael Naidoo',
+    lastReminderSentAt: '2026-07-20'
+  },
+  {
+    id: 'g4',
+    name: 'Devan & Anusha Govender',
+    email: 'devan.govender@example.com',
+    phone: '+27 82 444 8899',
+    status: 'pending',
+    plusOneAllowed: true,
+    plusOneName: 'Anusha Govender'
+  },
+  {
+    id: 'g5',
+    name: 'Kavita Pillay',
+    email: 'kavita.pillay@example.com',
+    phone: '+27 81 777 3322',
+    status: 'declined',
+    plusOneAllowed: false,
+    message: 'Sending all our love from overseas! So sorry we will miss the big day.',
+    rsvpDate: '2026-07-15'
+  },
+  {
+    id: 'g6',
+    name: 'Zayn & Layla Khan',
+    email: 'zayn.khan@example.com',
+    phone: '+27 83 333 9900',
+    status: 'attending',
+    plusOneAllowed: true,
+    plusOneName: 'Layla Khan',
+    plusOneAttending: true,
+    menuSelection: {
+      starter: 'Butternut Soup',
+      main: 'Chicken Curry',
+      dessert: 'Mud Pie'
+    },
+    plusOneMenuSelection: {
+      starter: 'Butternut Soup',
+      main: 'Chicken Lasagne',
+      dessert: 'Panna Cotta'
+    },
+    dietaryRequirements: 'Halal options preferred',
+    message: 'Cannot wait for the beach ceremony!',
+    tableNumber: 'Table 3',
+    rsvpDate: '2026-08-02'
+  },
+  {
+    id: 'g7',
+    name: 'David & Emma Smith',
+    email: 'david.smith@example.com',
+    phone: '+27 82 999 0011',
+    status: 'pending',
+    plusOneAllowed: true,
+    plusOneName: 'Emma Smith'
+  }
+];
+
+export const INITIAL_PHOTOS: GalleryPhoto[] = [
+  {
+    id: 'p1',
+    url: '/src/assets/images/wedding_hero_banner_1785847104539.jpg',
+    title: 'Sunset Beach Engagement',
+    caption: 'Tia and Keshav watching the sunset along the Salt Rock coastline',
+    category: 'couple',
+    likes: 24,
+    date: '2026-06-15'
+  },
+  {
+    id: 'p2',
+    url: '/src/assets/images/salt_rock_venue_1785847117509.jpg',
+    title: 'Salt Rock Hotel Ceremony Grounds',
+    caption: 'The beautiful outdoor lawn overlooking the ocean where vows will be exchanged',
+    category: 'venue',
+    likes: 19,
+    date: '2026-07-01'
+  },
+  {
+    id: 'p3',
+    url: '/src/assets/images/reception_setting_1785847128321.jpg',
+    title: 'Reception Atmosphere',
+    caption: 'Warm candlelit setting planned for the evening banquet at Salt Rock Country Club',
+    category: 'venue',
+    likes: 15,
+    date: '2026-07-05'
+  },
+  {
+    id: 'p4',
+    url: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&q=80&w=1200',
+    title: 'Joyful Promises',
+    caption: 'Moments from our engagement celebration with close family',
+    category: 'engagement',
+    likes: 31,
+    date: '2026-05-20'
+  },
+  {
+    id: 'p5',
+    url: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&q=80&w=1200',
+    title: 'Golden Hour Reflections',
+    caption: 'Pre-wedding photoshoot along the rocky shores',
+    category: 'couple',
+    likes: 28,
+    date: '2026-06-28'
+  }
+];

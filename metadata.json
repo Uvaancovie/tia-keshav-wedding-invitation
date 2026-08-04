@@ -1,0 +1,6 @@
+{
+  "name": "Tia & Keshav Wedding Invitation",
+  "description": "Wedding invitation website for Tia & Keshav featuring interactive opening animation, event timeline, menu, guest RSVP, host guest management dashboard with email reminders, and photo gallery.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
