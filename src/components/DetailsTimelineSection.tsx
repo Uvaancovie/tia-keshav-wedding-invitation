@@ -29,6 +29,15 @@ export const DetailsTimelineSection: React.FC = () => {
             viewport={{ once: true }}
             className="bg-white/90 rounded-2xl p-6 sm:p-8 border border-[#e0d7c6] shadow-sm flex flex-col justify-between"
           >
+            <div className="relative rounded-xl overflow-hidden aspect-video mb-5 border border-[#e0d7c6]">
+              <img
+                src="/src/assets/wedding/WhatsApp%20Image%202026-08-15%20at%2016.43.43%20(1).jpeg"
+                alt="Ceremony venue preview"
+                referrerPolicy="no-referrer"
+                loading="lazy"
+                className="w-full h-full object-cover"
+              />
+            </div>
             <div className="space-y-4">
               <div className="flex items-center justify-between">
                 <span className="px-3 py-1 rounded-full bg-[#f5f2ed] border border-[#e0d7c6] text-[#5A5A40] text-xs font-sans uppercase tracking-wider font-semibold">
@@ -74,6 +83,15 @@ export const DetailsTimelineSection: React.FC = () => {
             transition={{ delay: 0.1 }}
             className="bg-white/90 rounded-2xl p-6 sm:p-8 border border-[#e0d7c6] shadow-sm flex flex-col justify-between"
           >
+            <div className="relative rounded-xl overflow-hidden aspect-video mb-5 border border-[#e0d7c6]">
+              <img
+                src="/src/assets/wedding/WhatsApp%20Image%202026-08-15%20at%2016.43.43%20(2).jpeg"
+                alt="Reception venue preview"
+                referrerPolicy="no-referrer"
+                loading="lazy"
+                className="w-full h-full object-cover"
+              />
+            </div>
             <div className="space-y-4">
               <div className="flex items-center justify-between">
                 <span className="px-3 py-1 rounded-full bg-[#f5f2ed] border border-[#e0d7c6] text-[#5A5A40] text-xs font-sans uppercase tracking-wider font-semibold">

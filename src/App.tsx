@@ -72,6 +72,27 @@ export default function App() {
       {/* Footer */}
       <footer className="bg-[#f5f2ed] border-t border-[#e0d7c6] py-12 text-center text-xs text-[#8b8b7a]">
         <div className="max-w-4xl mx-auto px-4 space-y-4">
+          <div className="grid grid-cols-2 gap-3 sm:gap-4 max-w-2xl mx-auto pb-4">
+            <div className="rounded-xl overflow-hidden border border-[#e0d7c6] aspect-square sm:aspect-[4/3]">
+              <img
+                src="/src/assets/wedding/WhatsApp%20Image%202026-08-15%20at%2016.43.43.jpeg"
+                alt="Wedding memory"
+                referrerPolicy="no-referrer"
+                loading="lazy"
+                className="w-full h-full object-cover"
+              />
+            </div>
+            <div className="rounded-xl overflow-hidden border border-[#e0d7c6] aspect-square sm:aspect-[4/3]">
+              <img
+                src="/src/assets/wedding/WhatsApp%20Image%202026-08-15%20at%2016.43.44.jpeg"
+                alt="Wedding memory"
+                referrerPolicy="no-referrer"
+                loading="lazy"
+                className="w-full h-full object-cover"
+              />
+            </div>
+          </div>
+
           <div className="flex items-center justify-center space-x-2 text-[#2d2d2a] font-serif text-2xl">
             <span>Tia</span>
             <Heart className="w-4 h-4 fill-[#5A5A40] text-[#5A5A40]" />

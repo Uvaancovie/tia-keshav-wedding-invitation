@@ -227,92 +227,47 @@ export const INITIAL_GUESTS: Guest[] = [
 export const INITIAL_PHOTOS: GalleryPhoto[] = [
   {
     id: 'p1',
-    url: '/src/assets/images/wedding_hero_banner_1785847104539.jpg',
-    title: 'Sunset Beach Engagement',
-    caption: 'Tia and Keshav watching the sunset along the Salt Rock coastline',
-    category: 'couple',
-    likes: 24,
-    date: '2026-06-15'
-  },
-  {
-    id: 'p2',
-    url: '/src/assets/images/salt_rock_venue_1785847117509.jpg',
-    title: 'Salt Rock Hotel Ceremony Grounds',
-    caption: 'The beautiful outdoor lawn overlooking the ocean where vows will be exchanged',
-    category: 'venue',
-    likes: 19,
-    date: '2026-07-01'
-  },
-  {
-    id: 'p3',
-    url: '/src/assets/images/reception_setting_1785847128321.jpg',
-    title: 'Reception Atmosphere',
-    caption: 'Warm candlelit setting planned for the evening banquet at Salt Rock Country Club',
-    category: 'venue',
-    likes: 15,
-    date: '2026-07-05'
-  },
-  {
-    id: 'p4',
-    url: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&q=80&w=1200',
-    title: 'Joyful Promises',
-    caption: 'Moments from our engagement celebration with close family',
-    category: 'engagement',
-    likes: 31,
-    date: '2026-05-20'
-  },
-  {
-    id: 'p5',
-    url: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&q=80&w=1200',
-    title: 'Golden Hour Reflections',
-    caption: 'Pre-wedding photoshoot along the rocky shores',
-    category: 'couple',
-    likes: 28,
-    date: '2026-06-28'
-  },
-  {
-    id: 'p6',
-    url: '/src/assets/images/wedding_photo_01.jpeg',
+    url: '/src/assets/wedding/WhatsApp%20Image%202026-08-15%20at%2016.43.43.jpeg',
     title: 'Wedding Memory 01',
     caption: 'A special moment captured for Tia and Keshav',
     category: 'couple',
-    likes: 0,
+    likes: 24,
     date: '2026-08-15'
   },
   {
-    id: 'p7',
-    url: '/src/assets/images/wedding_photo_02.jpeg',
+    id: 'p2',
+    url: '/src/assets/wedding/WhatsApp%20Image%202026-08-15%20at%2016.43.43%20(1).jpeg',
     title: 'Wedding Memory 02',
     caption: 'A special moment captured for Tia and Keshav',
     category: 'couple',
-    likes: 0,
+    likes: 19,
     date: '2026-08-15'
   },
   {
-    id: 'p8',
-    url: '/src/assets/images/wedding_photo_03.jpeg',
+    id: 'p3',
+    url: '/src/assets/wedding/WhatsApp%20Image%202026-08-15%20at%2016.43.43%20(2).jpeg',
     title: 'Wedding Memory 03',
     caption: 'A special moment captured for Tia and Keshav',
     category: 'couple',
-    likes: 0,
+    likes: 15,
     date: '2026-08-15'
   },
   {
-    id: 'p9',
-    url: '/src/assets/images/wedding_photo_04.jpeg',
+    id: 'p4',
+    url: '/src/assets/wedding/WhatsApp%20Image%202026-08-15%20at%2016.43.44.jpeg',
     title: 'Wedding Memory 04',
     caption: 'A special moment captured for Tia and Keshav',
     category: 'couple',
-    likes: 0,
+    likes: 31,
     date: '2026-08-15'
   },
   {
-    id: 'p10',
-    url: '/src/assets/images/wedding_photo_05.jpeg',
+    id: 'p5',
+    url: '/src/assets/wedding/WhatsApp%20Image%202026-08-15%20at%2016.43.44%20(1).jpeg',
     title: 'Wedding Memory 05',
     caption: 'A special moment captured for Tia and Keshav',
     category: 'couple',
-    likes: 0,
+    likes: 28,
     date: '2026-08-15'
   }
 ];

@@ -72,22 +72,22 @@ END:VCALENDAR`;
           transition={{ duration: 0.9 }}
           className="space-y-6"
         >
-          <p className="italic text-2xl text-[#8b8b7a] font-serif">
+          <p className="italic text-[clamp(1.25rem,4vw,1.5rem)] text-[#8b8b7a] font-serif">
             Please join us for the wedding of
           </p>
 
-          <h1 className="text-6xl sm:text-8xl lg:text-9xl font-serif font-light tracking-tight text-[#2d2d2a] leading-tight">
-            Tia <span className="font-serif italic text-4xl sm:text-6xl text-[#8b8b7a] font-normal">&</span> Keshav
+          <h1 className="font-serif font-light leading-[1.05] tracking-tight text-[#2d2d2a] text-[clamp(2.75rem,12vw,7.5rem)] break-words">
+            Tia <span className="italic text-[#8b8b7a] text-[0.32em] align-middle">&</span> Keshav
           </h1>
 
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-6 text-lg sm:text-xl font-serif text-[#4a4a40] pt-2">
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-6 text-base sm:text-xl font-serif text-[#4a4a40] pt-2">
             <div className="flex items-center space-x-2">
-              <Calendar className="w-5 h-5 text-[#5A5A40]" />
+              <Calendar className="w-4 h-4 sm:w-5 sm:h-5 text-[#5A5A40] shrink-0" />
               <span className="tracking-wide">{WEDDING_DETAILS.dateFormatted}</span>
             </div>
             <span className="hidden sm:inline text-[#e0d7c6]">•</span>
             <div className="flex items-center space-x-2">
-              <MapPin className="w-5 h-5 text-[#5A5A40]" />
+              <MapPin className="w-4 h-4 sm:w-5 sm:h-5 text-[#5A5A40] shrink-0" />
               <span className="tracking-wide">Salt Rock, Dolphin Coast</span>
             </div>
           </div>
@@ -102,14 +102,14 @@ END:VCALENDAR`;
         >
           <div className="aspect-[21/9] sm:aspect-[2.4/1] rounded-2xl overflow-hidden relative">
             <img
-              src="/src/assets/images/wedding_hero_banner_1785847104539.jpg"
+              src="/src/assets/wedding/WhatsApp%20Image%202026-08-15%20at%2016.43.43.jpeg"
               alt="Salt Rock Wedding"
               referrerPolicy="no-referrer"
               className="w-full h-full object-cover object-center"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#2d2d2a]/60 via-transparent to-transparent flex items-end p-6">
-              <p className="text-white text-xs uppercase tracking-[0.25em] font-sans">
-                Salt Rock Hotel & Country Club • South Africa
+            <div className="absolute inset-0 bg-gradient-to-t from-[#2d2d2a]/60 via-transparent to-transparent flex items-end p-4 sm:p-6">
+              <p className="text-white text-[10px] sm:text-xs uppercase tracking-[0.25em] font-sans leading-snug">
+                Salt Rock Hotel &amp; Country Club • South Africa
               </p>
             </div>
           </div>
@@ -127,30 +127,30 @@ END:VCALENDAR`;
             <span>Countdown to Celebration</span>
           </div>
 
-          <div className="grid grid-cols-4 gap-3 sm:gap-4 text-center">
-            <div className="p-3 rounded-xl bg-[#f5f2ed] border border-[#e0d7c6]">
-              <span className="text-2xl sm:text-3xl font-serif text-[#2d2d2a] block">
+          <div className="grid grid-cols-4 gap-2 sm:gap-4 text-center">
+            <div className="p-2 sm:p-3 rounded-xl bg-[#f5f2ed] border border-[#e0d7c6]">
+              <span className="text-xl sm:text-3xl font-serif text-[#2d2d2a] block tabular-nums">
                 {timeLeft.days}
               </span>
-              <span className="text-[10px] text-[#8b8b7a] uppercase tracking-widest font-sans">Days</span>
+              <span className="text-[9px] sm:text-[10px] text-[#8b8b7a] uppercase tracking-widest font-sans">Days</span>
             </div>
-            <div className="p-3 rounded-xl bg-[#f5f2ed] border border-[#e0d7c6]">
-              <span className="text-2xl sm:text-3xl font-serif text-[#2d2d2a] block">
+            <div className="p-2 sm:p-3 rounded-xl bg-[#f5f2ed] border border-[#e0d7c6]">
+              <span className="text-xl sm:text-3xl font-serif text-[#2d2d2a] block tabular-nums">
                 {timeLeft.hours}
               </span>
-              <span className="text-[10px] text-[#8b8b7a] uppercase tracking-widest font-sans">Hours</span>
+              <span className="text-[9px] sm:text-[10px] text-[#8b8b7a] uppercase tracking-widest font-sans">Hours</span>
             </div>
-            <div className="p-3 rounded-xl bg-[#f5f2ed] border border-[#e0d7c6]">
-              <span className="text-2xl sm:text-3xl font-serif text-[#2d2d2a] block">
+            <div className="p-2 sm:p-3 rounded-xl bg-[#f5f2ed] border border-[#e0d7c6]">
+              <span className="text-xl sm:text-3xl font-serif text-[#2d2d2a] block tabular-nums">
                 {timeLeft.minutes}
               </span>
-              <span className="text-[10px] text-[#8b8b7a] uppercase tracking-widest font-sans">Mins</span>
+              <span className="text-[9px] sm:text-[10px] text-[#8b8b7a] uppercase tracking-widest font-sans">Mins</span>
             </div>
-            <div className="p-3 rounded-xl bg-[#f5f2ed] border border-[#e0d7c6]">
-              <span className="text-2xl sm:text-3xl font-serif text-[#2d2d2a] block">
+            <div className="p-2 sm:p-3 rounded-xl bg-[#f5f2ed] border border-[#e0d7c6]">
+              <span className="text-xl sm:text-3xl font-serif text-[#2d2d2a] block tabular-nums">
                 {timeLeft.seconds}
               </span>
-              <span className="text-[10px] text-[#8b8b7a] uppercase tracking-widest font-sans">Secs</span>
+              <span className="text-[9px] sm:text-[10px] text-[#8b8b7a] uppercase tracking-widest font-sans">Secs</span>
             </div>
           </div>
         </motion.div>

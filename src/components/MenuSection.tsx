@@ -29,6 +29,17 @@ export const MenuSection: React.FC = () => {
           </p>
         </div>
 
+        {/* Featured Photo Banner */}
+        <div className="relative max-w-5xl mx-auto rounded-2xl overflow-hidden border border-[#e0d7c6] shadow-sm mb-10 aspect-[16/9] sm:aspect-[21/9]">
+          <img
+            src="/src/assets/wedding/WhatsApp%20Image%202026-08-15%20at%2016.43.44.jpeg"
+            alt="Wedding celebration moments"
+            referrerPolicy="no-referrer"
+            loading="lazy"
+            className="w-full h-full object-cover"
+          />
+        </div>
+
         {/* Category Tabs */}
         <div className="flex flex-wrap items-center justify-center gap-2 mb-12 font-sans">
           {categories.map((cat) => (
