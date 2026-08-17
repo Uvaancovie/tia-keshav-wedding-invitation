@@ -39,7 +39,7 @@ export const HostDashboard: React.FC<Props> = ({ guests, onGuestsUpdated }) => {
   const [reminderTone, setReminderTone] = useState<'warm' | 'gentle' | 'formal' | 'playful'>('warm');
   const [reminderSubject, setReminderSubject] = useState(`Friendly Reminder: Tia & Keshav's Wedding RSVP (Deadline Oct 1st)`);
   const [reminderBody, setReminderBody] = useState(
-    `Dear {{guest_name}},\n\nWe are so excited for our upcoming wedding celebration at Salt Rock on February 13th, 2027!\n\nThis is a gentle reminder to please confirm your RSVP and select your menu preferences by {{deadline}} so we can finalize catering arrangements with Salt Rock Hotel & Country Club.\n\nKindly visit our wedding website to respond.\n\nWith love,\n{{bride_groom}} ❤️`
+    `Dear {{guest_name}},\n\nWe are so excited for our upcoming wedding celebration at Salt Rock on February 13th, 2027!\n\nThis is a gentle reminder to please confirm your RSVP and select your menu preferences by {{deadline}} so we can finalize catering arrangements with Salt Rock Hotel & Country Club.\n\nKindly visit our wedding website to respond.\n\nWith love,\n{{bride_groom}}`
   );
   const [isAiGenerating, setIsAiGenerating] = useState(false);
   const [isSendingReminders, setIsSendingReminders] = useState(false);
@@ -474,9 +474,9 @@ export const HostDashboard: React.FC<Props> = ({ guests, onGuestsUpdated }) => {
                           <td className="p-4">
                             {g.status === 'attending' && g.menuSelection ? (
                               <div className="space-y-0.5 text-[11px]">
-                                <div className="text-stone-200">🥗 {g.menuSelection.starter}</div>
-                                <div className="text-amber-300 font-medium">🍲 {g.menuSelection.main}</div>
-                                <div className="text-stone-300">🍰 {g.menuSelection.dessert}</div>
+                                <div className="text-stone-200">{g.menuSelection.starter}</div>
+                                <div className="text-amber-300 font-medium">{g.menuSelection.main}</div>
+                                <div className="text-stone-300">{g.menuSelection.dessert}</div>
                               </div>
                             ) : (
                               <span className="text-stone-500 italic">N/A</span>
@@ -485,7 +485,7 @@ export const HostDashboard: React.FC<Props> = ({ guests, onGuestsUpdated }) => {
                           <td className="p-4 max-w-xs">
                             {g.dietaryRequirements ? (
                               <span className="text-rose-300 font-medium bg-rose-950/60 px-2 py-1 rounded border border-rose-500/30 block">
-                                ⚠️ {g.dietaryRequirements}
+                                {g.dietaryRequirements}
                               </span>
                             ) : (
                               <span className="text-stone-600">None</span>
@@ -733,7 +733,7 @@ export const HostDashboard: React.FC<Props> = ({ guests, onGuestsUpdated }) => {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                   {dietaryList.map((item, idx) => (
                     <div key={idx} className="bg-stone-950 p-4 rounded-xl border border-rose-500/30 flex items-start space-x-3 text-xs">
-                      <div className="p-2 rounded-lg bg-rose-500/10 text-rose-400 shrink-0">⚠️</div>
+                      <div className="p-2 rounded-lg bg-rose-500/10 text-rose-400 shrink-0">!</div>
                       <div>
                         <div className="font-semibold text-stone-100">{item.guest}</div>
                         <div className="text-rose-300 font-medium mt-0.5">{item.notes}</div>
@@ -760,7 +760,7 @@ export const HostDashboard: React.FC<Props> = ({ guests, onGuestsUpdated }) => {
                   <h3 className="text-xl font-serif text-amber-100">
                     {editingGuest ? 'Edit Guest Details' : 'Add New Guest'}
                   </h3>
-                  <button onClick={() => setShowAddGuestModal(false)} className="text-stone-400 hover:text-white">✕</button>
+                  <button onClick={() => setShowAddGuestModal(false)} className="text-stone-400 hover:text-white">X</button>
                 </div>
 
                 <form onSubmit={handleSaveGuest} className="space-y-4 text-xs">
@@ -867,7 +867,7 @@ export const HostDashboard: React.FC<Props> = ({ guests, onGuestsUpdated }) => {
               <div className="bg-stone-900 border border-amber-500/30 rounded-2xl max-w-lg w-full p-6 space-y-4 shadow-2xl text-xs">
                 <div className="flex items-center justify-between border-b border-stone-800 pb-3">
                   <h3 className="text-lg font-serif text-amber-100">Live Email Preview</h3>
-                  <button onClick={() => setPreviewEmail(null)} className="text-stone-400 hover:text-white">✕</button>
+                  <button onClick={() => setPreviewEmail(null)} className="text-stone-400 hover:text-white">X</button>
                 </div>
 
                 <div className="bg-stone-950 p-4 rounded-xl border border-stone-800 space-y-3 font-sans">

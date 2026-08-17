@@ -146,7 +146,7 @@ Keep it concise (150-200 words), beautiful, and heartwarming. Return JSON with k
       }
       return res.json({
         success: true,
-        subject: `Friendly Wedding Reminder: We can't wait to celebrate with you! 💍`,
+        subject: `Friendly Wedding Reminder: We can't wait to celebrate with you!`,
         body: responseText
       });
     } catch (err: any) {
@@ -156,7 +156,7 @@ Keep it concise (150-200 words), beautiful, and heartwarming. Return JSON with k
 
   // Fallback template when AI is unavailable or no API key
   const fallbackSubject = `Friendly Reminder: Tia & Keshav's Wedding RSVP (Deadline: Oct 1st)`;
-  const fallbackBody = `Dear ${name},\n\nWe are so excited for our upcoming wedding celebration at Salt Rock on February 13th, 2027!\n\nThis is a gentle reminder to please confirm your RSVP and select your menu preferences by October 1st so we can finalize catering arrangements with Salt Rock Hotel & Country Club.\n\nKindly visit our wedding website to respond.\n\nWith love,\nTia & Keshav ❤️`;
+  const fallbackBody = `Dear ${name},\n\nWe are so excited for our upcoming wedding celebration at Salt Rock on February 13th, 2027!\n\nThis is a gentle reminder to please confirm your RSVP and select your menu preferences by October 1st so we can finalize catering arrangements with Salt Rock Hotel & Country Club.\n\nKindly visit our wedding website to respond.\n\nWith love,\nTia & Keshav`;
 
   res.json({ success: true, subject: fallbackSubject, body: fallbackBody });
 });

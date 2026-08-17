@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Camera, Heart, Plus, X, Upload } from 'lucide-react';
 import { GalleryPhoto } from '../types';
@@ -95,25 +95,25 @@ export const PhotoGallerySection: React.FC<Props> = ({ photos, onPhotoAdded }) =
   };
 
   return (
-    <section id="gallery" className="py-20 bg-[#f5f2ed] text-[#4a4a40] relative border-t border-[#e0d7c6]">
+    <section id="gallery" className="py-20 bg-sky-100 text-sky-900 relative border-t border-sky-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-6">
           <div className="space-y-3 max-w-2xl">
-            <span className="uppercase tracking-[0.3em] text-xs font-sans font-bold text-[#8b8b7a]">
+            <span className="uppercase tracking-[0.3em] text-xs font-sans font-bold text-sky-700">
               Captured Moments
             </span>
-            <h2 className="text-4xl sm:text-5xl font-serif text-[#2d2d2a]">
+            <h2 className="text-4xl sm:text-5xl font-serif text-sky-950">
               Wedding Photo Gallery
             </h2>
-            <p className="text-[#6b6b5b] font-serif italic text-base">
+            <p className="text-sky-800 font-serif italic text-base">
               Explore our favourite engagement and venue photos, or share your own memories with us!
             </p>
           </div>
 
           <button
             onClick={() => setShowUploadModal(true)}
-            className="self-start sm:self-auto px-6 py-3 rounded-full bg-[#5A5A40] text-[#f5f5f0] hover:bg-[#4a4a35] font-sans font-semibold text-xs uppercase tracking-widest flex items-center space-x-2 shadow-sm transition-all"
+            className="self-start sm:self-auto px-6 py-3 rounded-full bg-sky-500 text-white hover:bg-sky-600 font-sans font-semibold text-xs uppercase tracking-widest flex items-center space-x-2 shadow-sm transition-all"
           >
             <Plus className="w-4 h-4" />
             <span>Upload Guest Photo</span>
@@ -128,8 +128,8 @@ export const PhotoGallerySection: React.FC<Props> = ({ photos, onPhotoAdded }) =
               onClick={() => setActiveCategory(cat.id)}
               className={`px-4 py-2 rounded-full text-xs font-medium uppercase tracking-wider transition-all ${
                 activeCategory === cat.id
-                  ? 'bg-[#5A5A40] text-[#f5f5f0] font-semibold'
-                  : 'bg-white text-[#4a4a40] hover:text-[#2d2d2a] border border-[#e0d7c6]'
+                  ? 'bg-sky-500 text-white font-semibold'
+                  : 'bg-white text-sky-900 hover:text-sky-950 border border-sky-200'
               }`}
             >
               {cat.label}
@@ -147,9 +147,9 @@ export const PhotoGallerySection: React.FC<Props> = ({ photos, onPhotoAdded }) =
               animate={{ opacity: 1, scale: 1 }}
               whileHover={{ y: -4 }}
               onClick={() => setSelectedPhoto(photo)}
-              className="bg-white rounded-2xl overflow-hidden border border-[#e0d7c6] hover:border-[#8b8b7a] shadow-sm cursor-pointer group flex flex-col"
+              className="bg-white rounded-2xl overflow-hidden border border-sky-200 hover:border-sky-400 shadow-sm cursor-pointer group flex flex-col"
             >
-              <div className="relative aspect-4/3 overflow-hidden bg-[#f5f2ed]">
+              <div className="relative aspect-4/3 overflow-hidden bg-sky-100">
                 <img
                   src={photo.url}
                   alt={photo.title}
@@ -159,26 +159,26 @@ export const PhotoGallerySection: React.FC<Props> = ({ photos, onPhotoAdded }) =
 
                 <button
                   onClick={(e) => handleLike(photo.id, e)}
-                  className="absolute top-3 right-3 p-2 rounded-full bg-white/90 backdrop-blur-md text-rose-500 hover:bg-white flex items-center space-x-1 border border-[#e0d7c6] text-xs font-sans"
+                  className="absolute top-3 right-3 p-2 rounded-full bg-white/90 backdrop-blur-md text-sky-500 hover:bg-white flex items-center space-x-1 border border-sky-200 text-xs font-sans"
                 >
-                  <Heart className="w-4 h-4 fill-rose-500 text-rose-500" />
+                  <Heart className="w-4 h-4 fill-sky-500 text-sky-500" />
                   <span>{photo.likes}</span>
                 </button>
               </div>
 
               <div className="p-5 flex-1 flex flex-col justify-between">
                 <div>
-                  <h3 className="text-lg font-serif text-[#2d2d2a] font-medium group-hover:text-[#5A5A40] transition-colors">
+                  <h3 className="text-lg font-serif text-sky-950 font-medium group-hover:text-sky-600 transition-colors">
                     {photo.title}
                   </h3>
                   {photo.caption && (
-                    <p className="text-xs text-[#6b6b5b] font-sans font-light mt-1.5 line-clamp-2">
+                    <p className="text-xs text-sky-800 font-sans font-light mt-1.5 line-clamp-2">
                       {photo.caption}
                     </p>
                   )}
                 </div>
 
-                <div className="mt-4 pt-3 border-t border-[#e0d7c6] flex items-center justify-between text-[11px] font-sans text-[#8b8b7a]">
+                <div className="mt-4 pt-3 border-t border-sky-200 flex items-center justify-between text-[11px] font-sans text-sky-700">
                   <span>{photo.uploadedBy ? `Uploaded by ${photo.uploadedBy}` : 'Tia & Keshav'}</span>
                   <span>{photo.date}</span>
                 </div>
@@ -194,21 +194,21 @@ export const PhotoGallerySection: React.FC<Props> = ({ photos, onPhotoAdded }) =
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="fixed inset-0 z-50 bg-[#2d2d2a]/80 backdrop-blur-md flex items-center justify-center p-4"
+              className="fixed inset-0 z-50 bg-sky-900/80 backdrop-blur-md flex items-center justify-center p-4"
               onClick={() => setSelectedPhoto(null)}
             >
               <div
-                className="relative max-w-4xl w-full bg-[#fcfaf7] border border-[#e0d7c6] rounded-3xl overflow-hidden shadow-2xl flex flex-col md:flex-row"
+                className="relative max-w-4xl w-full bg-white border border-sky-200 rounded-3xl overflow-hidden shadow-2xl flex flex-col md:flex-row"
                 onClick={(e) => e.stopPropagation()}
               >
                 <button
                   onClick={() => setSelectedPhoto(null)}
-                  className="absolute top-4 right-4 z-10 p-2 rounded-full bg-white/90 text-[#2d2d2a] hover:bg-white border border-[#e0d7c6]"
+                  className="absolute top-4 right-4 z-10 p-2 rounded-full bg-white/90 text-sky-950 hover:bg-white border border-sky-200"
                 >
                   <X className="w-5 h-5" />
                 </button>
 
-                <div className="md:w-2/3 bg-[#2d2d2a] flex items-center justify-center min-h-[300px] max-h-[70vh]">
+                <div className="md:w-2/3 bg-sky-900 flex items-center justify-center min-h-[300px] max-h-[70vh]">
                   <img
                     src={selectedPhoto.url}
                     alt={selectedPhoto.title}
@@ -219,29 +219,29 @@ export const PhotoGallerySection: React.FC<Props> = ({ photos, onPhotoAdded }) =
 
                 <div className="md:w-1/3 p-6 flex flex-col justify-between space-y-4">
                   <div className="space-y-3 font-sans">
-                    <span className="text-[10px] uppercase tracking-widest text-[#8b8b7a] font-bold block">
+                    <span className="text-[10px] uppercase tracking-widest text-sky-700 font-bold block">
                       {selectedPhoto.category.replace('_', ' ')}
                     </span>
-                    <h3 className="text-2xl font-serif text-[#2d2d2a] font-normal">
+                    <h3 className="text-2xl font-serif text-sky-950 font-normal">
                       {selectedPhoto.title}
                     </h3>
-                    <p className="text-xs text-[#4a4a40] font-light leading-relaxed">
+                    <p className="text-xs text-sky-900 font-light leading-relaxed">
                       {selectedPhoto.caption || 'No description provided.'}
                     </p>
                   </div>
 
-                  <div className="pt-4 border-t border-[#e0d7c6] space-y-3 font-sans">
-                    <div className="flex items-center justify-between text-xs text-[#8b8b7a]">
-                      <span>Shared by: <strong className="text-[#2d2d2a]">{selectedPhoto.uploadedBy || 'Tia & Keshav'}</strong></span>
+                  <div className="pt-4 border-t border-sky-200 space-y-3 font-sans">
+                    <div className="flex items-center justify-between text-xs text-sky-700">
+                      <span>Shared by: <strong className="text-sky-950">{selectedPhoto.uploadedBy || 'Tia & Keshav'}</strong></span>
                       <span>{selectedPhoto.date}</span>
                     </div>
 
                     <button
                       onClick={(e) => handleLike(selectedPhoto.id, e)}
-                      className="w-full py-2.5 rounded-full bg-white hover:bg-[#f5f2ed] text-rose-600 font-medium text-xs flex items-center justify-center space-x-2 border border-[#e0d7c6]"
+                      className="w-full py-2.5 rounded-full bg-white hover:bg-sky-50 text-sky-600 font-medium text-xs flex items-center justify-center space-x-2 border border-sky-200"
                     >
-                      <Heart className="w-4 h-4 fill-rose-500 text-rose-500" />
-                      <span>{selectedPhoto.likes} Likes • Send Love</span>
+                      <Heart className="w-4 h-4 fill-sky-500 text-sky-500" />
+                      <span>{selectedPhoto.likes} Likes â€¢ Send Love</span>
                     </button>
                   </div>
                 </div>
@@ -257,89 +257,89 @@ export const PhotoGallerySection: React.FC<Props> = ({ photos, onPhotoAdded }) =
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="fixed inset-0 z-50 bg-[#2d2d2a]/80 backdrop-blur-md flex items-center justify-center p-4 font-sans"
+              className="fixed inset-0 z-50 bg-sky-900/80 backdrop-blur-md flex items-center justify-center p-4 font-sans"
               onClick={() => setShowUploadModal(false)}
             >
               <div
-                className="relative max-w-lg w-full bg-[#fcfaf7] border border-[#e0d7c6] rounded-3xl p-6 shadow-2xl space-y-6"
+                className="relative max-w-lg w-full bg-white border border-sky-200 rounded-3xl p-6 shadow-2xl space-y-6"
                 onClick={(e) => e.stopPropagation()}
               >
-                <div className="flex items-center justify-between border-b border-[#e0d7c6] pb-4">
+                <div className="flex items-center justify-between border-b border-sky-200 pb-4">
                   <div className="flex items-center space-x-2">
-                    <Camera className="w-5 h-5 text-[#5A5A40]" />
-                    <h3 className="text-xl font-serif text-[#2d2d2a]">Upload Guest Photo</h3>
+                    <Camera className="w-5 h-5 text-sky-600" />
+                    <h3 className="text-xl font-serif text-sky-950">Upload Guest Photo</h3>
                   </div>
-                  <button onClick={() => setShowUploadModal(false)} className="text-[#8b8b7a] hover:text-[#2d2d2a]">
+                  <button onClick={() => setShowUploadModal(false)} className="text-sky-700 hover:text-sky-950">
                     <X className="w-5 h-5" />
                   </button>
                 </div>
 
                 <form onSubmit={handleSubmitPhoto} className="space-y-4">
                   <div>
-                    <label className="block text-xs text-[#4a4a40] font-semibold mb-1 uppercase tracking-wider">Your Name</label>
+                    <label className="block text-xs text-sky-900 font-semibold mb-1 uppercase tracking-wider">Your Name</label>
                     <input
                       type="text"
                       required
                       value={uploadedBy}
                       onChange={(e) => setUploadedBy(e.target.value)}
                       placeholder="e.g. Rahul & Priya"
-                      className="w-full bg-white border border-[#e0d7c6] rounded-xl px-3.5 py-2.5 text-sm text-[#2d2d2a] focus:outline-none focus:border-[#5A5A40]"
+                      className="w-full bg-white border border-sky-200 rounded-xl px-3.5 py-2.5 text-sm text-sky-950 focus:outline-none focus:border-sky-500"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs text-[#4a4a40] font-semibold mb-1 uppercase tracking-wider">Photo Title</label>
+                    <label className="block text-xs text-sky-900 font-semibold mb-1 uppercase tracking-wider">Photo Title</label>
                     <input
                       type="text"
                       required
                       value={title}
                       onChange={(e) => setTitle(e.target.value)}
                       placeholder="e.g. Celebrating at Salt Rock"
-                      className="w-full bg-white border border-[#e0d7c6] rounded-xl px-3.5 py-2.5 text-sm text-[#2d2d2a] focus:outline-none focus:border-[#5A5A40]"
+                      className="w-full bg-white border border-sky-200 rounded-xl px-3.5 py-2.5 text-sm text-sky-950 focus:outline-none focus:border-sky-500"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs text-[#4a4a40] font-semibold mb-1 uppercase tracking-wider">Photo File OR Image Link</label>
+                    <label className="block text-xs text-sky-900 font-semibold mb-1 uppercase tracking-wider">Photo File OR Image Link</label>
                     <div className="space-y-2">
                       <input
                         type="file"
                         accept="image/*"
                         onChange={handleFileUpload}
-                        className="w-full text-xs text-[#6b6b5b] file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-[#5A5A40] file:text-white"
+                        className="w-full text-xs text-sky-800 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-sky-500 file:text-white"
                       />
-                      <span className="text-[11px] text-[#8b8b7a] block text-center">or enter web image link:</span>
+                      <span className="text-[11px] text-sky-700 block text-center">or enter web image link:</span>
                       <input
                         type="url"
                         value={photoUrl}
                         onChange={(e) => setPhotoUrl(e.target.value)}
                         placeholder="https://images.unsplash.com/..."
-                        className="w-full bg-white border border-[#e0d7c6] rounded-xl px-3.5 py-2.5 text-sm text-[#2d2d2a] focus:outline-none focus:border-[#5A5A40]"
+                        className="w-full bg-white border border-sky-200 rounded-xl px-3.5 py-2.5 text-sm text-sky-950 focus:outline-none focus:border-sky-500"
                       />
                     </div>
                   </div>
 
                   {photoUrl && (
-                    <div className="h-32 rounded-xl overflow-hidden border border-[#e0d7c6]">
+                    <div className="h-32 rounded-xl overflow-hidden border border-sky-200">
                       <img src={photoUrl} alt="Preview" className="w-full h-full object-cover" />
                     </div>
                   )}
 
                   <div>
-                    <label className="block text-xs text-[#4a4a40] font-semibold mb-1 uppercase tracking-wider">Memory / Caption</label>
+                    <label className="block text-xs text-sky-900 font-semibold mb-1 uppercase tracking-wider">Memory / Caption</label>
                     <textarea
                       rows={2}
                       value={caption}
                       onChange={(e) => setCaption(e.target.value)}
                       placeholder="Add a sweet memory or note..."
-                      className="w-full bg-white border border-[#e0d7c6] rounded-xl px-3.5 py-2.5 text-sm text-[#2d2d2a] focus:outline-none focus:border-[#5A5A40]"
+                      className="w-full bg-white border border-sky-200 rounded-xl px-3.5 py-2.5 text-sm text-sky-950 focus:outline-none focus:border-sky-500"
                     />
                   </div>
 
                   <button
                     type="submit"
                     disabled={uploading || !photoUrl}
-                    className="w-full py-3.5 rounded-full bg-[#5A5A40] text-[#f5f5f0] hover:bg-[#4a4a35] font-semibold text-xs uppercase tracking-widest transition-all flex items-center justify-center space-x-2"
+                    className="w-full py-3.5 rounded-full bg-sky-500 text-white hover:bg-sky-600 font-semibold text-xs uppercase tracking-widest transition-all flex items-center justify-center space-x-2"
                   >
                     <Upload className="w-4 h-4" />
                     <span>{uploading ? 'Publishing...' : 'Add to Wedding Gallery'}</span>
