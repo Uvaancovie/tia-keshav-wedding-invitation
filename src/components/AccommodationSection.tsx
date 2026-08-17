@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { Phone, Mail, Tag, Check, MapPin, ExternalLink } from 'lucide-react';
 import { WEDDING_DETAILS } from '../data/weddingData';
 
@@ -73,7 +73,7 @@ export const AccommodationSection: React.FC = () => {
             <div className="md:col-span-5 flex flex-col justify-between space-y-4 font-sans">
               <div className="rounded-2xl overflow-hidden border border-[#e0d7c6] aspect-video md:aspect-square relative shadow-sm">
                 <img
-                  src="/src/assets/wedding/WhatsApp%20Image%202026-08-15%20at%2016.43.44%20(1).jpeg"
+                  src="/WhatsApp%20Image%202026-08-15%20at%2016.43.44%20(1).jpeg"
                   alt="Salt Rock Hotel"
                   referrerPolicy="no-referrer"
                   className="w-full h-full object-cover"

@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { motion } from 'motion/react';
 import { MapPin, AlertTriangle, Shirt, ExternalLink, Sun, Building2 } from 'lucide-react';
 import { WEDDING_DETAILS, DAY_TIMELINE } from '../data/weddingData';
@@ -31,7 +31,7 @@ export const DetailsTimelineSection: React.FC = () => {
           >
             <div className="relative rounded-xl overflow-hidden aspect-video mb-5 border border-[#e0d7c6]">
               <img
-                src="/src/assets/wedding/WhatsApp%20Image%202026-08-15%20at%2016.43.43%20(1).jpeg"
+                src="/WhatsApp%20Image%202026-08-15%20at%2016.43.43%20(1).jpeg"
                 alt="Ceremony venue preview"
                 referrerPolicy="no-referrer"
                 loading="lazy"
@@ -41,7 +41,7 @@ export const DetailsTimelineSection: React.FC = () => {
             <div className="space-y-4">
               <div className="flex items-center justify-between">
                 <span className="px-3 py-1 rounded-full bg-[#f5f2ed] border border-[#e0d7c6] text-[#5A5A40] text-xs font-sans uppercase tracking-wider font-semibold">
-                  Ceremony & Canapés
+                  Ceremony & CanapÃ©s
                 </span>
                 <span className="text-[#5A5A40] font-serif font-medium text-lg">12:30 PM</span>
               </div>
@@ -85,7 +85,7 @@ export const DetailsTimelineSection: React.FC = () => {
           >
             <div className="relative rounded-xl overflow-hidden aspect-video mb-5 border border-[#e0d7c6]">
               <img
-                src="/src/assets/wedding/WhatsApp%20Image%202026-08-15%20at%2016.43.43%20(2).jpeg"
+                src="/WhatsApp%20Image%202026-08-15%20at%2016.43.43%20(2).jpeg"
                 alt="Reception venue preview"
                 referrerPolicy="no-referrer"
                 loading="lazy"

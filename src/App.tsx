@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import { InvitationEnvelope } from './components/InvitationEnvelope';
 import { Header } from './components/Header';
 import { HeroSection } from './components/HeroSection';
@@ -75,7 +75,7 @@ export default function App() {
           <div className="grid grid-cols-2 gap-3 sm:gap-4 max-w-2xl mx-auto pb-4">
             <div className="rounded-xl overflow-hidden border border-[#e0d7c6] aspect-square sm:aspect-[4/3]">
               <img
-                src="/src/assets/wedding/WhatsApp%20Image%202026-08-15%20at%2016.43.43.jpeg"
+                src="/WhatsApp%20Image%202026-08-15%20at%2016.43.43.jpeg"
                 alt="Wedding memory"
                 referrerPolicy="no-referrer"
                 loading="lazy"
@@ -84,7 +84,7 @@ export default function App() {
             </div>
             <div className="rounded-xl overflow-hidden border border-[#e0d7c6] aspect-square sm:aspect-[4/3]">
               <img
-                src="/src/assets/wedding/WhatsApp%20Image%202026-08-15%20at%2016.43.44.jpeg"
+                src="/WhatsApp%20Image%202026-08-15%20at%2016.43.44.jpeg"
                 alt="Wedding memory"
                 referrerPolicy="no-referrer"
                 loading="lazy"
@@ -100,7 +100,7 @@ export default function App() {
           </div>
 
           <p className="font-sans text-sm tracking-wide text-[#4a4a40]">
-            Saturday, 13 February 2027 • Salt Rock Hotel & Country Club, Dolphin Coast
+            Saturday, 13 February 2027 â€¢ Salt Rock Hotel & Country Club, Dolphin Coast
           </p>
 
           <p className="text-[11px] text-[#8b8b7a] max-w-md mx-auto font-sans">

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { motion } from 'motion/react';
 import { Leaf, ChefHat, Sparkles } from 'lucide-react';
 import { MENU_OPTIONS, WEDDING_DETAILS } from '../data/weddingData';
@@ -32,7 +32,7 @@ export const MenuSection: React.FC = () => {
         {/* Featured Photo Banner */}
         <div className="relative max-w-5xl mx-auto rounded-2xl overflow-hidden border border-[#e0d7c6] shadow-sm mb-10 aspect-[16/9] sm:aspect-[21/9]">
           <img
-            src="/src/assets/wedding/WhatsApp%20Image%202026-08-15%20at%2016.43.44.jpeg"
+            src="/WhatsApp%20Image%202026-08-15%20at%2016.43.44.jpeg"
             alt="Wedding celebration moments"
             referrerPolicy="no-referrer"
             loading="lazy"

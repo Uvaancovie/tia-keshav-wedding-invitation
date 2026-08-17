@@ -1,4 +1,4 @@
-import { Guest, MenuCategory, WeddingTimelineEvent, GalleryPhoto } from '../types';
+﻿import { Guest, MenuCategory, WeddingTimelineEvent, GalleryPhoto } from '../types';
 
 export const WEDDING_DETAILS = {
   bride: 'Tia',
@@ -10,11 +10,11 @@ export const WEDDING_DETAILS = {
   venues: {
     ceremony: {
       name: 'Salt Rock Hotel',
-      event: 'Ceremony & Canapés',
+      event: 'Ceremony & CanapÃ©s',
       time: '12:30 PM',
       address: 'Basil Hulett Drive, Salt Rock, Dolphin Coast, 4391, South Africa',
       googleMapsUrl: 'https://maps.google.com/?q=Salt+Rock+Hotel+Dolphin+Coast+South+Africa',
-      details: 'Outdoor ceremony overlooking the beach lawn with canapés served on the terrace.',
+      details: 'Outdoor ceremony overlooking the beach lawn with canapÃ©s served on the terrace.',
     },
     reception: {
       name: 'Salt Rock Country Club',
@@ -52,8 +52,8 @@ export const DAY_TIMELINE: WeddingTimelineEvent[] = [
   },
   {
     time: '13:10',
-    title: 'Canapés & Drinks',
-    description: 'Refreshing coastal canapés & wedding toasts with garden & beach backdrop.',
+    title: 'CanapÃ©s & Drinks',
+    description: 'Refreshing coastal canapÃ©s & wedding toasts with garden & beach backdrop.',
     location: 'Salt Rock Hotel Terrace',
     icon: 'Wine'
   },
@@ -95,7 +95,7 @@ export const MENU_OPTIONS: MenuCategory[] = [
       { name: 'Roast Chicken', description: 'Herb-crusted roasted chicken infused with lemon & garlic' },
       { name: 'Chicken Curry', description: 'Traditional aromatic Durban-style chicken curry cooked with potatoes' },
       { name: 'Lamb Biryani', description: 'Rich fragrant basmati rice cooked with spiced tender lamb & saffron' },
-      { name: 'Chicken Lasagne', description: 'Layered pasta sheet bake with savory minced chicken, béchamel & melted cheese' },
+      { name: 'Chicken Lasagne', description: 'Layered pasta sheet bake with savory minced chicken, bÃ©chamel & melted cheese' },
       { name: 'Spinach and Feta Cannelloni', description: 'Baked pasta tubes stuffed with creamy spinach and feta in rich tomato salsa', isVegetarian: true }
     ]
   },
@@ -227,7 +227,7 @@ export const INITIAL_GUESTS: Guest[] = [
 export const INITIAL_PHOTOS: GalleryPhoto[] = [
   {
     id: 'p1',
-    url: '/src/assets/wedding/WhatsApp%20Image%202026-08-15%20at%2016.43.43.jpeg',
+    url: '/WhatsApp%20Image%202026-08-15%20at%2016.43.43.jpeg',
     title: 'Wedding Memory 01',
     caption: 'A special moment captured for Tia and Keshav',
     category: 'couple',
@@ -236,7 +236,7 @@ export const INITIAL_PHOTOS: GalleryPhoto[] = [
   },
   {
     id: 'p2',
-    url: '/src/assets/wedding/WhatsApp%20Image%202026-08-15%20at%2016.43.43%20(1).jpeg',
+    url: '/WhatsApp%20Image%202026-08-15%20at%2016.43.43%20(1).jpeg',
     title: 'Wedding Memory 02',
     caption: 'A special moment captured for Tia and Keshav',
     category: 'couple',
@@ -245,7 +245,7 @@ export const INITIAL_PHOTOS: GalleryPhoto[] = [
   },
   {
     id: 'p3',
-    url: '/src/assets/wedding/WhatsApp%20Image%202026-08-15%20at%2016.43.43%20(2).jpeg',
+    url: '/WhatsApp%20Image%202026-08-15%20at%2016.43.43%20(2).jpeg',
     title: 'Wedding Memory 03',
     caption: 'A special moment captured for Tia and Keshav',
     category: 'couple',
@@ -254,7 +254,7 @@ export const INITIAL_PHOTOS: GalleryPhoto[] = [
   },
   {
     id: 'p4',
-    url: '/src/assets/wedding/WhatsApp%20Image%202026-08-15%20at%2016.43.44.jpeg',
+    url: '/WhatsApp%20Image%202026-08-15%20at%2016.43.44.jpeg',
     title: 'Wedding Memory 04',
     caption: 'A special moment captured for Tia and Keshav',
     category: 'couple',
@@ -263,7 +263,7 @@ export const INITIAL_PHOTOS: GalleryPhoto[] = [
   },
   {
     id: 'p5',
-    url: '/src/assets/wedding/WhatsApp%20Image%202026-08-15%20at%2016.43.44%20(1).jpeg',
+    url: '/WhatsApp%20Image%202026-08-15%20at%2016.43.44%20(1).jpeg',
     title: 'Wedding Memory 05',
     caption: 'A special moment captured for Tia and Keshav',
     category: 'couple',

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import { motion } from 'motion/react';
 import { Calendar, MapPin, Heart, ChevronDown, Clock, Download, Image as ImageIcon } from 'lucide-react';
 import { WEDDING_DETAILS } from '../data/weddingData';
@@ -85,7 +85,7 @@ END:VCALENDAR`;
               <Calendar className="w-4 h-4 sm:w-5 sm:h-5 text-[#5A5A40] shrink-0" />
               <span className="tracking-wide">{WEDDING_DETAILS.dateFormatted}</span>
             </div>
-            <span className="hidden sm:inline text-[#e0d7c6]">•</span>
+            <span className="hidden sm:inline text-[#e0d7c6]">â€¢</span>
             <div className="flex items-center space-x-2">
               <MapPin className="w-4 h-4 sm:w-5 sm:h-5 text-[#5A5A40] shrink-0" />
               <span className="tracking-wide">Salt Rock, Dolphin Coast</span>
@@ -102,14 +102,14 @@ END:VCALENDAR`;
         >
           <div className="aspect-[21/9] sm:aspect-[2.4/1] rounded-2xl overflow-hidden relative">
             <img
-              src="/src/assets/wedding/WhatsApp%20Image%202026-08-15%20at%2016.43.43.jpeg"
+              src="/WhatsApp%20Image%202026-08-15%20at%2016.43.43.jpeg"
               alt="Salt Rock Wedding"
               referrerPolicy="no-referrer"
               className="w-full h-full object-cover object-center"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#2d2d2a]/60 via-transparent to-transparent flex items-end p-4 sm:p-6">
               <p className="text-white text-[10px] sm:text-xs uppercase tracking-[0.25em] font-sans leading-snug">
-                Salt Rock Hotel &amp; Country Club • South Africa
+                Salt Rock Hotel &amp; Country Club â€¢ South Africa
               </p>
             </div>
           </div>
