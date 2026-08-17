@@ -1,4 +1,4 @@
-﻿import React, { useState } from 'react';
+﻿import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Camera, Heart, Plus, X, Upload } from 'lucide-react';
 import { GalleryPhoto } from '../types';
@@ -12,6 +12,29 @@ export const PhotoGallerySection: React.FC<Props> = ({ photos, onPhotoAdded }) =
   const [activeCategory, setActiveCategory] = useState<string>('all');
   const [selectedPhoto, setSelectedPhoto] = useState<GalleryPhoto | null>(null);
   const [showUploadModal, setShowUploadModal] = useState(false);
+
+  useEffect(() => {
+    if (!selectedPhoto && !showUploadModal) {
+      return;
+    }
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setSelectedPhoto(null);
+        setShowUploadModal(false);
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [selectedPhoto, showUploadModal]);
 
   // Upload Form State
   const [title, setTitle] = useState('');
@@ -113,7 +136,7 @@ export const PhotoGallerySection: React.FC<Props> = ({ photos, onPhotoAdded }) =
 
           <button
             onClick={() => setShowUploadModal(true)}
-            className="self-start sm:self-auto px-6 py-3 rounded-full bg-[#F4F6FA]0 text-white hover:bg-[#223A5E] font-sans font-semibold text-xs uppercase tracking-widest flex items-center space-x-2 shadow-sm transition-all"
+            className="self-start sm:self-auto px-6 py-3 rounded-full bg-[#6E8EA9] text-white hover:bg-[#223A5E] font-sans font-semibold text-xs uppercase tracking-widest flex items-center space-x-2 shadow-sm transition-all"
           >
             <Plus className="w-4 h-4" />
             <span>Upload Guest Photo</span>
@@ -128,7 +151,7 @@ export const PhotoGallerySection: React.FC<Props> = ({ photos, onPhotoAdded }) =
               onClick={() => setActiveCategory(cat.id)}
               className={`px-4 py-2 rounded-full text-xs font-medium uppercase tracking-wider transition-all ${
                 activeCategory === cat.id
-                  ? 'bg-[#F4F6FA]0 text-white font-semibold'
+                  ? 'bg-[#6E8EA9] text-white font-semibold'
                   : 'bg-white text-[#223A5E] hover:text-[#223A5E] border border-[#B3C7DC]'
               }`}
             >
@@ -194,33 +217,34 @@ export const PhotoGallerySection: React.FC<Props> = ({ photos, onPhotoAdded }) =
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="fixed inset-0 z-50 bg-[#223A5E]/80 backdrop-blur-md flex items-center justify-center p-4"
+              className="fixed inset-0 z-50 bg-[#223A5E]/95 backdrop-blur-md p-4 sm:p-6 lg:p-8 flex items-center justify-center"
               onClick={() => setSelectedPhoto(null)}
             >
               <div
-                className="relative max-w-4xl w-full bg-white border border-[#B3C7DC] rounded-3xl overflow-hidden shadow-2xl flex flex-col md:flex-row"
+                className="relative w-full max-w-[1400px] h-[min(92vh,900px)] bg-[#F4F6FA] border border-[#B3C7DC] rounded-3xl overflow-hidden shadow-2xl flex flex-col lg:grid lg:grid-cols-[minmax(0,1.7fr)_minmax(320px,0.9fr)]"
                 onClick={(e) => e.stopPropagation()}
               >
                 <button
                   onClick={() => setSelectedPhoto(null)}
-                  className="absolute top-4 right-4 z-10 p-2 rounded-full bg-white/90 text-[#223A5E] hover:bg-white border border-[#B3C7DC]"
+                  className="absolute top-4 right-4 z-20 p-2 rounded-full bg-white/90 text-[#223A5E] hover:bg-white border border-[#B3C7DC]"
                 >
                   <X className="w-5 h-5" />
                 </button>
 
-                <div className="md:w-2/3 bg-[#223A5E] flex items-center justify-center min-h-[300px] max-h-[70vh]">
+                <div className="relative bg-[#223A5E] min-h-[360px] lg:min-h-0 flex items-center justify-center p-4 sm:p-6 overflow-hidden">
                   <img
                     src={selectedPhoto.url}
                     alt={selectedPhoto.title}
                     referrerPolicy="no-referrer"
-                    className="max-w-full max-h-[70vh] object-contain"
+                    className="w-full h-full max-w-full max-h-full object-contain drop-shadow-2xl"
                   />
+                  <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#223A5E]/70 to-transparent" />
                 </div>
 
-                <div className="md:w-1/3 p-6 flex flex-col justify-between space-y-4">
+                <div className="p-6 sm:p-7 lg:p-8 flex flex-col justify-between space-y-6 bg-white overflow-y-auto">
                   <div className="space-y-3 font-sans">
                     <span className="text-[10px] uppercase tracking-widest text-[#8EA8C4] font-bold block">
-                      {selectedPhoto.category.replace('_', ' ')}
+                      {selectedPhoto.category.replace(/_/g, ' ')}
                     </span>
                     <h3 className="text-2xl font-serif text-[#223A5E] font-normal">
                       {selectedPhoto.title}
@@ -241,7 +265,7 @@ export const PhotoGallerySection: React.FC<Props> = ({ photos, onPhotoAdded }) =
                       className="w-full py-2.5 rounded-full bg-white hover:bg-[#F4F6FA] text-[#6E8EA9] font-medium text-xs flex items-center justify-center space-x-2 border border-[#B3C7DC]"
                     >
                       <Heart className="w-4 h-4 fill-[#6E8EA9] text-[#6E8EA9]" />
-                      <span>{selectedPhoto.likes} Likes â€¢ Send Love</span>
+                      <span>{selectedPhoto.likes} Likes • Send Love</span>
                     </button>
                   </div>
                 </div>
@@ -320,8 +344,8 @@ export const PhotoGallerySection: React.FC<Props> = ({ photos, onPhotoAdded }) =
                   </div>
 
                   {photoUrl && (
-                    <div className="h-32 rounded-xl overflow-hidden border border-[#B3C7DC]">
-                      <img src={photoUrl} alt="Preview" className="w-full h-full object-cover" />
+                    <div className="h-32 rounded-xl overflow-hidden border border-[#B3C7DC] bg-[#F4F6FA]">
+                      <img src={photoUrl} alt="Preview" className="w-full h-full object-contain" />
                     </div>
                   )}
 
@@ -339,7 +363,7 @@ export const PhotoGallerySection: React.FC<Props> = ({ photos, onPhotoAdded }) =
                   <button
                     type="submit"
                     disabled={uploading || !photoUrl}
-                    className="w-full py-3.5 rounded-full bg-[#F4F6FA]0 text-white hover:bg-[#223A5E] font-semibold text-xs uppercase tracking-widest transition-all flex items-center justify-center space-x-2"
+                    className="w-full py-3.5 rounded-full bg-[#6E8EA9] text-white hover:bg-[#223A5E] font-semibold text-xs uppercase tracking-widest transition-all flex items-center justify-center space-x-2 disabled:opacity-60 disabled:cursor-not-allowed"
                   >
                     <Upload className="w-4 h-4" />
                     <span>{uploading ? 'Publishing...' : 'Add to Wedding Gallery'}</span>

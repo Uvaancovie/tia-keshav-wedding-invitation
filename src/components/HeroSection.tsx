@@ -85,7 +85,7 @@ END:VCALENDAR`;
               <Calendar className="w-4 h-4 sm:w-5 sm:h-5 text-[#6E8EA9] shrink-0" />
               <span className="tracking-wide">{WEDDING_DETAILS.dateFormatted}</span>
             </div>
-            <span className="hidden sm:inline text-[#B3C7DC]">â€¢</span>
+            <span className="hidden sm:inline text-[#B3C7DC]">•</span>
             <div className="flex items-center space-x-2">
               <MapPin className="w-4 h-4 sm:w-5 sm:h-5 text-[#6E8EA9] shrink-0" />
               <span className="tracking-wide">Salt Rock, Dolphin Coast</span>
@@ -109,7 +109,7 @@ END:VCALENDAR`;
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#223A5E]/60 via-transparent to-transparent flex items-end p-4 sm:p-6">
               <p className="text-white text-[10px] sm:text-xs uppercase tracking-[0.25em] font-sans leading-snug">
-                Salt Rock Hotel &amp; Country Club â€¢ South Africa
+                Salt Rock Hotel &amp; Country Club • South Africa
               </p>
             </div>
           </div>

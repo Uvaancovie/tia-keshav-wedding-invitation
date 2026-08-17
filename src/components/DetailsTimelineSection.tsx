@@ -41,7 +41,7 @@ export const DetailsTimelineSection: React.FC = () => {
             <div className="space-y-4">
               <div className="flex items-center justify-between">
                 <span className="px-3 py-1 rounded-full bg-[#FFFFFF] border border-[#B3C7DC] text-[#6E8EA9] text-xs font-sans uppercase tracking-wider font-semibold">
-                  Ceremony & CanapÃ©s
+                  Ceremony & Canapés
                 </span>
                 <span className="text-[#6E8EA9] font-serif font-medium text-lg">12:30 PM</span>
               </div>

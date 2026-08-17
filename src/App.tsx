@@ -100,7 +100,7 @@ export default function App() {
           </div>
 
           <p className="font-sans text-sm tracking-wide text-[#223A5E]">
-            Saturday, 13 February 2027 â€¢ Salt Rock Hotel & Country Club, Dolphin Coast
+            Saturday, 13 February 2027 • Salt Rock Hotel & Country Club, Dolphin Coast
           </p>
 
           <p className="text-[11px] text-[#8EA8C4] max-w-md mx-auto font-sans">

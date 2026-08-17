@@ -202,7 +202,7 @@ export const RsvpSection: React.FC<Props> = ({ guests, onRsvpSubmitted }) => {
             >
               <div className="flex items-center justify-between border-b border-[#6E8EA9] pb-4">
                 <div className="flex items-center space-x-3">
-                  <div className={`p-2 rounded-full ${submittedGuest.status === 'attending' ? 'bg-[#F4F6FA]0/20 text-[#8EA8C4]' : 'bg-[#6E8EA9]/20 text-[#8EA8C4]'}`}>
+                  <div className={`p-2 rounded-full ${submittedGuest.status === 'attending' ? 'bg-[#F4F6FA]/20 text-[#8EA8C4]' : 'bg-[#6E8EA9]/20 text-[#8EA8C4]'}`}>
                     {submittedGuest.status === 'attending' ? <CheckCircle2 className="w-6 h-6" /> : <XCircle className="w-6 h-6" />}
                   </div>
                   <div>
@@ -226,17 +226,17 @@ export const RsvpSection: React.FC<Props> = ({ guests, onRsvpSubmitted }) => {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-[#B3C7DC] pt-2">
                   <div className="bg-[#223A5E]/80 p-3 rounded-lg space-y-1">
                     <p className="font-semibold text-[#B3C7DC]">Main Guest Menu:</p>
-                    <p>â€¢ Starter: {submittedGuest.menuSelection?.starter}</p>
-                    <p>â€¢ Main/Roast: {submittedGuest.menuSelection?.main}</p>
-                    <p>â€¢ Dessert: {submittedGuest.menuSelection?.dessert}</p>
+                    <p>• Starter: {submittedGuest.menuSelection?.starter}</p>
+                    <p>• Main/Roast: {submittedGuest.menuSelection?.main}</p>
+                    <p>• Dessert: {submittedGuest.menuSelection?.dessert}</p>
                   </div>
 
                   {submittedGuest.plusOneAttending && (
                     <div className="bg-[#223A5E]/80 p-3 rounded-lg space-y-1">
                       <p className="font-semibold text-[#B3C7DC]">Plus-One ({submittedGuest.plusOneName || 'Guest'}) Menu:</p>
-                      <p>â€¢ Starter: {submittedGuest.plusOneMenuSelection?.starter}</p>
-                      <p>â€¢ Main/Roast: {submittedGuest.plusOneMenuSelection?.main}</p>
-                      <p>â€¢ Dessert: {submittedGuest.plusOneMenuSelection?.dessert}</p>
+                      <p>• Starter: {submittedGuest.plusOneMenuSelection?.starter}</p>
+                      <p>• Main/Roast: {submittedGuest.plusOneMenuSelection?.main}</p>
+                      <p>• Dessert: {submittedGuest.plusOneMenuSelection?.dessert}</p>
                     </div>
                   )}
                 </div>

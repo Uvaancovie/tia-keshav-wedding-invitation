@@ -83,7 +83,7 @@ export const Header: React.FC<Props> = ({
               Tia & Keshav
             </span>
             <span className="text-[10px] uppercase tracking-[0.2em] text-[#8EA8C4] font-sans block">
-              Est. 2027 â€¢ Salt Rock
+              Est. 2027 • Salt Rock
             </span>
           </div>
         </button>
