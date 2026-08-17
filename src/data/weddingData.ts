@@ -269,5 +269,50 @@ export const INITIAL_PHOTOS: GalleryPhoto[] = [
     category: 'couple',
     likes: 28,
     date: '2026-06-28'
+  },
+  {
+    id: 'p6',
+    url: '/src/assets/images/wedding_photo_01.jpeg',
+    title: 'Wedding Memory 01',
+    caption: 'A special moment captured for Tia and Keshav',
+    category: 'couple',
+    likes: 0,
+    date: '2026-08-15'
+  },
+  {
+    id: 'p7',
+    url: '/src/assets/images/wedding_photo_02.jpeg',
+    title: 'Wedding Memory 02',
+    caption: 'A special moment captured for Tia and Keshav',
+    category: 'couple',
+    likes: 0,
+    date: '2026-08-15'
+  },
+  {
+    id: 'p8',
+    url: '/src/assets/images/wedding_photo_03.jpeg',
+    title: 'Wedding Memory 03',
+    caption: 'A special moment captured for Tia and Keshav',
+    category: 'couple',
+    likes: 0,
+    date: '2026-08-15'
+  },
+  {
+    id: 'p9',
+    url: '/src/assets/images/wedding_photo_04.jpeg',
+    title: 'Wedding Memory 04',
+    caption: 'A special moment captured for Tia and Keshav',
+    category: 'couple',
+    likes: 0,
+    date: '2026-08-15'
+  },
+  {
+    id: 'p10',
+    url: '/src/assets/images/wedding_photo_05.jpeg',
+    title: 'Wedding Memory 05',
+    caption: 'A special moment captured for Tia and Keshav',
+    category: 'couple',
+    likes: 0,
+    date: '2026-08-15'
   }
 ];
