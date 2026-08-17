@@ -40,7 +40,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#fcfaf7] text-[#4a4a40] font-serif selection:bg-[#5A5A40] selection:text-[#f5f5f0]">
+    <div className="min-h-screen bg-[#F4F6FA] text-[#223A5E] font-serif selection:bg-[#6E8EA9] selection:text-[#FFFFFF]">
       {/* Interactive Unboxing Invitation Envelope */}
       <InvitationEnvelope
         isOpen={!showEnvelope}
@@ -70,10 +70,10 @@ export default function App() {
       </main>
 
       {/* Footer */}
-      <footer className="bg-[#f5f2ed] border-t border-[#e0d7c6] py-12 text-center text-xs text-[#8b8b7a]">
+      <footer className="bg-[#FFFFFF] border-t border-[#B3C7DC] py-12 text-center text-xs text-[#8EA8C4]">
         <div className="max-w-4xl mx-auto px-4 space-y-4">
           <div className="grid grid-cols-2 gap-3 sm:gap-4 max-w-2xl mx-auto pb-4">
-            <div className="rounded-xl overflow-hidden border border-[#e0d7c6] aspect-square sm:aspect-[4/3]">
+            <div className="rounded-xl overflow-hidden border border-[#B3C7DC] aspect-square sm:aspect-[4/3]">
               <img
                 src="/WhatsApp%20Image%202026-08-15%20at%2016.43.43.jpeg"
                 alt="Wedding memory"
@@ -82,7 +82,7 @@ export default function App() {
                 className="w-full h-full object-cover"
               />
             </div>
-            <div className="rounded-xl overflow-hidden border border-[#e0d7c6] aspect-square sm:aspect-[4/3]">
+            <div className="rounded-xl overflow-hidden border border-[#B3C7DC] aspect-square sm:aspect-[4/3]">
               <img
                 src="/WhatsApp%20Image%202026-08-15%20at%2016.43.44.jpeg"
                 alt="Wedding memory"
@@ -93,24 +93,24 @@ export default function App() {
             </div>
           </div>
 
-          <div className="flex items-center justify-center space-x-2 text-[#2d2d2a] font-serif text-2xl">
+          <div className="flex items-center justify-center space-x-2 text-[#223A5E] font-serif text-2xl">
             <span>Tia</span>
-            <Heart className="w-4 h-4 fill-[#5A5A40] text-[#5A5A40]" />
+            <Heart className="w-4 h-4 fill-[#6E8EA9] text-[#6E8EA9]" />
             <span>Keshav</span>
           </div>
 
-          <p className="font-sans text-sm tracking-wide text-[#4a4a40]">
+          <p className="font-sans text-sm tracking-wide text-[#223A5E]">
             Saturday, 13 February 2027 â€¢ Salt Rock Hotel & Country Club, Dolphin Coast
           </p>
 
-          <p className="text-[11px] text-[#8b8b7a] max-w-md mx-auto font-sans">
+          <p className="text-[11px] text-[#8EA8C4] max-w-md mx-auto font-sans">
             We look forward to celebrating our special day with you!
           </p>
 
-          <div className="pt-4 border-t border-[#e0d7c6] flex items-center justify-center space-x-4 text-[11px] font-sans uppercase tracking-widest">
+          <div className="pt-4 border-t border-[#B3C7DC] flex items-center justify-center space-x-4 text-[11px] font-sans uppercase tracking-widest">
             <button
               onClick={() => setShowEnvelope(true)}
-              className="hover:text-[#2d2d2a] transition-colors flex items-center space-x-1.5 text-[#5A5A40] font-semibold"
+              className="hover:text-[#223A5E] transition-colors flex items-center space-x-1.5 text-[#6E8EA9] font-semibold"
             >
               <Mail className="w-3.5 h-3.5" />
               <span>Re-open Invitation Envelope</span>

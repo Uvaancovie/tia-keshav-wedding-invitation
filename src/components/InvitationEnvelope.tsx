@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Heart, Sparkles } from 'lucide-react';
 import { WEDDING_DETAILS } from '../data/weddingData';
@@ -34,7 +34,7 @@ const FloatingPetal: React.FC<FloatingPetalProps> = ({ delay, duration, xStart, 
     }}
     className="absolute top-0 pointer-events-none z-10"
   >
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="#c47b5c" className="opacity-70 filter drop-shadow-sm">
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="#6E8EA9" className="opacity-70 filter drop-shadow-sm">
       <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
     </svg>
   </motion.div>
@@ -75,7 +75,7 @@ export const InvitationEnvelope: React.FC<Props> = ({ onOpen, isOpen }) => {
         animate={{ opacity: 1 }}
         exit={{ opacity: 0, scale: 1.05 }}
         transition={{ duration: 0.8 }}
-        className="fixed inset-0 z-50 flex items-center justify-center bg-[#2d2d2a]/85 backdrop-blur-md p-4 overflow-hidden"
+        className="fixed inset-0 z-50 flex items-center justify-center bg-[#223A5E]/85 backdrop-blur-md p-4 overflow-hidden"
       >
         {/* Ambient Floating Rose Petals */}
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
@@ -90,34 +90,34 @@ export const InvitationEnvelope: React.FC<Props> = ({ onOpen, isOpen }) => {
             initial={{ y: -20, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ delay: 0.2 }}
-            className="text-center mb-6 text-[#fcfaf7]"
+            className="text-center mb-6 text-[#F4F6FA]"
           >
-            <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-[#5A5A40]/40 border border-[#e0d7c6]/40 text-[#e0d7c6] text-[10px] uppercase tracking-[0.25em] font-sans mb-3">
-              <Sparkles className="w-3 h-3 text-[#e0d7c6]" />
+            <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-[#6E8EA9]/40 border border-[#B3C7DC]/40 text-[#B3C7DC] text-[10px] uppercase tracking-[0.25em] font-sans mb-3">
+              <Sparkles className="w-3 h-3 text-[#B3C7DC]" />
               <span>You Are Cordially Invited</span>
             </div>
             <h2 className="text-3xl md:text-5xl font-serif text-white font-light tracking-wide">
               {WEDDING_DETAILS.bride} & {WEDDING_DETAILS.groom}
             </h2>
-            <p className="text-xs font-light text-[#e0d7c6] mt-2 italic font-serif">
+            <p className="text-xs font-light text-[#B3C7DC] mt-2 italic font-serif">
               Tap the wax seal to unbox your invitation
             </p>
           </motion.div>
 
           {/* Envelope Card Container */}
           <motion.div
-            className="relative w-full aspect-[4/3] max-w-md bg-[#fcfaf7] rounded-3xl shadow-2xl border border-[#e0d7c6] overflow-hidden flex flex-col items-center justify-center p-6 text-center group cursor-pointer"
+            className="relative w-full aspect-[4/3] max-w-md bg-[#F4F6FA] rounded-3xl shadow-2xl border border-[#B3C7DC] overflow-hidden flex flex-col items-center justify-center p-6 text-center group cursor-pointer"
             onClick={handleSealClick}
             whileHover={{ scale: 1.02 }}
             transition={{ type: "spring", stiffness: 300, damping: 20 }}
           >
             {/* Corner Decorative Rose Sprigs */}
-            <div className="absolute top-3 left-3 opacity-30 text-[#5A5A40]">
+            <div className="absolute top-3 left-3 opacity-30 text-[#6E8EA9]">
               <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M12 2L9.5 7.5L4 10L9.5 12.5L12 18L14.5 12.5L20 10L14.5 7.5L12 2Z" />
               </svg>
             </div>
-            <div className="absolute bottom-3 right-3 opacity-30 text-[#5A5A40]">
+            <div className="absolute bottom-3 right-3 opacity-30 text-[#6E8EA9]">
               <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M12 2L9.5 7.5L4 10L9.5 12.5L12 18L14.5 12.5L20 10L14.5 7.5L12 2Z" />
               </svg>
@@ -125,38 +125,38 @@ export const InvitationEnvelope: React.FC<Props> = ({ onOpen, isOpen }) => {
 
             {/* Envelope Flap Animation Overlay */}
             <motion.div
-              className="absolute top-0 left-0 right-0 h-1/2 bg-[#f5f2ed] border-b border-[#e0d7c6] shadow-md origin-top flex items-end justify-center pb-2 z-10"
+              className="absolute top-0 left-0 right-0 h-1/2 bg-[#FFFFFF] border-b border-[#B3C7DC] shadow-md origin-top flex items-end justify-center pb-2 z-10"
               animate={isOpening ? { rotateX: -180, opacity: 0 } : { rotateX: 0, opacity: 1 }}
               transition={{ duration: 0.8 }}
             />
 
             {/* Inner Invitation Card Body */}
             <motion.div
-              className="relative z-0 space-y-3 py-4 px-2 max-w-xs mx-auto text-[#4a4a40]"
+              className="relative z-0 space-y-3 py-4 px-2 max-w-xs mx-auto text-[#223A5E]"
               animate={isOpening ? { y: -10, scale: 1.02 } : { y: 0 }}
               transition={{ duration: 0.8, delay: 0.2 }}
             >
-              <div className="w-12 h-12 mx-auto rounded-full bg-[#f5f2ed] border border-[#e0d7c6] flex items-center justify-center text-[#5A5A40] shadow-sm">
-                <Heart className="w-5 h-5 fill-[#5A5A40] text-[#5A5A40]" />
+              <div className="w-12 h-12 mx-auto rounded-full bg-[#FFFFFF] border border-[#B3C7DC] flex items-center justify-center text-[#6E8EA9] shadow-sm">
+                <Heart className="w-5 h-5 fill-[#6E8EA9] text-[#6E8EA9]" />
               </div>
 
               <div className="space-y-1">
-                <p className="text-[10px] uppercase tracking-widest text-[#8b8b7a] font-semibold">Together with their families</p>
-                <h3 className="text-3xl font-serif text-[#2d2d2a] font-normal">
+                <p className="text-[10px] uppercase tracking-widest text-[#8EA8C4] font-semibold">Together with their families</p>
+                <h3 className="text-3xl font-serif text-[#223A5E] font-normal">
                   Tia & Keshav
                 </h3>
-                <p className="text-[10px] font-sans text-[#5A5A40] font-semibold tracking-wider uppercase">
+                <p className="text-[10px] font-sans text-[#6E8EA9] font-semibold tracking-wider uppercase">
                   Request the pleasure of your company
                 </p>
               </div>
 
-              <div className="border-t border-b border-[#e0d7c6] py-2.5 my-2 text-[#4a4a40] text-xs font-sans tracking-wider space-y-0.5">
-                <p className="font-semibold text-[#2d2d2a]">SATURDAY, 13 FEBRUARY 2027</p>
-                <p className="text-[#6b6b5b]">Salt Rock Hotel & Country Club</p>
-                <p className="text-[#5A5A40] font-medium">South Africa</p>
+              <div className="border-t border-b border-[#B3C7DC] py-2.5 my-2 text-[#223A5E] text-xs font-sans tracking-wider space-y-0.5">
+                <p className="font-semibold text-[#223A5E]">SATURDAY, 13 FEBRUARY 2027</p>
+                <p className="text-[#6E8EA9]">Salt Rock Hotel & Country Club</p>
+                <p className="text-[#6E8EA9] font-medium">South Africa</p>
               </div>
 
-              <p className="text-[10px] text-[#8b8b7a] italic font-serif">
+              <p className="text-[10px] text-[#8EA8C4] italic font-serif">
                 Click wax seal below to enter wedding details
               </p>
             </motion.div>
@@ -173,13 +173,13 @@ export const InvitationEnvelope: React.FC<Props> = ({ onOpen, isOpen }) => {
                   e.stopPropagation();
                   handleSealClick();
                 }}
-                className="w-16 h-16 rounded-full bg-[#5A5A40] text-[#f5f5f0] shadow-xl border-2 border-[#e0d7c6] flex flex-col items-center justify-center hover:bg-[#4a4a35] active:scale-95 transition-all group"
+                className="w-16 h-16 rounded-full bg-[#6E8EA9] text-[#FFFFFF] shadow-xl border-2 border-[#B3C7DC] flex flex-col items-center justify-center hover:bg-[#223A5E] active:scale-95 transition-all group"
                 aria-label="Open Invitation"
               >
-                <span className="text-base font-serif font-bold tracking-tighter text-[#f5f5f0]">
+                <span className="text-base font-serif font-bold tracking-tighter text-[#FFFFFF]">
                   T&K
                 </span>
-                <span className="text-[8px] tracking-widest uppercase text-[#e0d7c6] font-sans -mt-0.5 font-bold">
+                <span className="text-[8px] tracking-widest uppercase text-[#B3C7DC] font-sans -mt-0.5 font-bold">
                   OPEN
                 </span>
               </button>
@@ -189,7 +189,7 @@ export const InvitationEnvelope: React.FC<Props> = ({ onOpen, isOpen }) => {
           {/* Skip direct button */}
           <button
             onClick={onOpen}
-            className="mt-6 text-xs text-[#e0d7c6] hover:text-white transition-colors underline underline-offset-4"
+            className="mt-6 text-xs text-[#B3C7DC] hover:text-white transition-colors underline underline-offset-4"
           >
             Skip animation & enter website &rarr;
           </button>

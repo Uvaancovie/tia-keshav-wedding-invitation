@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import {
   Users, UserPlus, Mail, Send, Sparkles, CheckCircle, Clock, XCircle,
@@ -255,18 +255,18 @@ export const HostDashboard: React.FC<Props> = ({ guests, onGuestsUpdated }) => {
   };
 
   return (
-    <div className="py-20 bg-stone-950 text-stone-100 min-h-screen">
+    <div className="py-20 bg-[#223A5E] text-white min-h-screen">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         {/* Top Header */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-stone-800 pb-6">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#6E8EA9] pb-6">
           <div>
-            <span className="uppercase tracking-[0.3em] text-xs font-semibold text-amber-400">
+            <span className="uppercase tracking-[0.3em] text-xs font-semibold text-[#8EA8C4]">
               Host Administration Portal
             </span>
-            <h1 className="text-3xl sm:text-4xl font-serif text-amber-50 font-normal">
+            <h1 className="text-3xl sm:text-4xl font-serif text-white font-normal">
               Tia & Keshav's Guest List Dashboard
             </h1>
-            <p className="text-stone-400 text-xs sm:text-sm mt-1">
+            <p className="text-[#8EA8C4] text-xs sm:text-sm mt-1">
               Manage RSVPs, view menu selections, and dispatch automated email reminders.
             </p>
           </div>
@@ -274,7 +274,7 @@ export const HostDashboard: React.FC<Props> = ({ guests, onGuestsUpdated }) => {
           <div className="flex items-center space-x-3">
             <button
               onClick={exportCsv}
-              className="px-4 py-2.5 rounded-xl bg-stone-900 hover:bg-stone-800 border border-stone-700 text-amber-300 text-xs font-semibold flex items-center space-x-2 transition-all"
+              className="px-4 py-2.5 rounded-xl bg-[#223A5E] hover:bg-[#6E8EA9] border border-[#6E8EA9] text-[#B3C7DC] text-xs font-semibold flex items-center space-x-2 transition-all"
             >
               <Download className="w-4 h-4" />
               <span>Export CSV</span>
@@ -282,7 +282,7 @@ export const HostDashboard: React.FC<Props> = ({ guests, onGuestsUpdated }) => {
 
             <button
               onClick={handleOpenAdd}
-              className="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-stone-950 text-xs font-bold flex items-center space-x-2 shadow-lg transition-all"
+              className="px-5 py-2.5 rounded-xl bg-[#6E8EA9] hover:bg-[#6E8EA9] text-[#223A5E] text-xs font-bold flex items-center space-x-2 shadow-lg transition-all"
             >
               <UserPlus className="w-4 h-4" />
               <span>Add Invited Guest</span>
@@ -291,62 +291,62 @@ export const HostDashboard: React.FC<Props> = ({ guests, onGuestsUpdated }) => {
         </div>
 
         {actionSuccessMsg && (
-          <div className="p-4 rounded-xl bg-emerald-950/90 border border-emerald-500/50 text-emerald-200 text-sm font-medium flex items-center justify-between">
+          <div className="p-4 rounded-xl bg-[#223A5E]/90 border border-[#6E8EA9]/50 text-[#B3C7DC] text-sm font-medium flex items-center justify-between">
             <span className="flex items-center gap-2">
-              <CheckCircle className="w-5 h-5 text-emerald-400" />
+              <CheckCircle className="w-5 h-5 text-[#8EA8C4]" />
               {actionSuccessMsg}
             </span>
-            <button onClick={() => setActionSuccessMsg('')} className="text-emerald-400 hover:text-white text-xs">Dismiss</button>
+            <button onClick={() => setActionSuccessMsg('')} className="text-[#8EA8C4] hover:text-white text-xs">Dismiss</button>
           </div>
         )}
 
         {/* METRICS SUMMARY CARDS */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-          <div className="bg-stone-900/90 border border-stone-800 rounded-2xl p-5 space-y-2">
-            <div className="flex items-center justify-between text-stone-400 text-xs uppercase tracking-wider">
+          <div className="bg-[#223A5E]/90 border border-[#6E8EA9] rounded-2xl p-5 space-y-2">
+            <div className="flex items-center justify-between text-[#8EA8C4] text-xs uppercase tracking-wider">
               <span>Total Invited</span>
-              <Users className="w-4 h-4 text-stone-400" />
+              <Users className="w-4 h-4 text-[#8EA8C4]" />
             </div>
-            <div className="text-3xl font-serif font-bold text-amber-100">{totalInvited}</div>
-            <p className="text-[11px] text-stone-500">Invitations registered</p>
+            <div className="text-3xl font-serif font-bold text-white">{totalInvited}</div>
+            <p className="text-[11px] text-[#8EA8C4]">Invitations registered</p>
           </div>
 
-          <div className="bg-stone-900/90 border border-emerald-500/30 rounded-2xl p-5 space-y-2">
-            <div className="flex items-center justify-between text-emerald-400 text-xs uppercase tracking-wider">
+          <div className="bg-[#223A5E]/90 border border-[#6E8EA9]/30 rounded-2xl p-5 space-y-2">
+            <div className="flex items-center justify-between text-[#8EA8C4] text-xs uppercase tracking-wider">
               <span>Attending Guests</span>
-              <CheckCircle className="w-4 h-4 text-emerald-400" />
+              <CheckCircle className="w-4 h-4 text-[#8EA8C4]" />
             </div>
-            <div className="text-3xl font-serif font-bold text-emerald-300">{totalAttendingCount}</div>
-            <p className="text-[11px] text-stone-400">{attendingGuests.length} main + plus-ones</p>
+            <div className="text-3xl font-serif font-bold text-[#B3C7DC]">{totalAttendingCount}</div>
+            <p className="text-[11px] text-[#8EA8C4]">{attendingGuests.length} main + plus-ones</p>
           </div>
 
-          <div className="bg-stone-900/90 border border-amber-500/30 rounded-2xl p-5 space-y-2">
-            <div className="flex items-center justify-between text-amber-400 text-xs uppercase tracking-wider">
+          <div className="bg-[#223A5E]/90 border border-[#8EA8C4]/30 rounded-2xl p-5 space-y-2">
+            <div className="flex items-center justify-between text-[#8EA8C4] text-xs uppercase tracking-wider">
               <span>Pending Responses</span>
-              <Clock className="w-4 h-4 text-amber-400" />
+              <Clock className="w-4 h-4 text-[#8EA8C4]" />
             </div>
-            <div className="text-3xl font-serif font-bold text-amber-300">{pendingCount}</div>
-            <p className="text-[11px] text-stone-400">Needs reminder email</p>
+            <div className="text-3xl font-serif font-bold text-[#B3C7DC]">{pendingCount}</div>
+            <p className="text-[11px] text-[#8EA8C4]">Needs reminder email</p>
           </div>
 
-          <div className="bg-stone-900/90 border border-rose-500/30 rounded-2xl p-5 space-y-2">
-            <div className="flex items-center justify-between text-rose-400 text-xs uppercase tracking-wider">
+          <div className="bg-[#223A5E]/90 border border-[#8EA8C4]/30 rounded-2xl p-5 space-y-2">
+            <div className="flex items-center justify-between text-[#8EA8C4] text-xs uppercase tracking-wider">
               <span>Declined</span>
-              <XCircle className="w-4 h-4 text-rose-400" />
+              <XCircle className="w-4 h-4 text-[#8EA8C4]" />
             </div>
-            <div className="text-3xl font-serif font-bold text-rose-300">{declinedCount}</div>
-            <p className="text-[11px] text-stone-400">Unable to attend</p>
+            <div className="text-3xl font-serif font-bold text-[#B3C7DC]">{declinedCount}</div>
+            <p className="text-[11px] text-[#8EA8C4]">Unable to attend</p>
           </div>
         </div>
 
         {/* NAVIGATION TABS */}
-        <div className="flex items-center space-x-2 border-b border-stone-800">
+        <div className="flex items-center space-x-2 border-b border-[#6E8EA9]">
           <button
             onClick={() => setActiveTab('guests')}
             className={`px-5 py-3 text-sm font-medium border-b-2 transition-all flex items-center space-x-2 ${
               activeTab === 'guests'
-                ? 'border-amber-400 text-amber-300'
-                : 'border-transparent text-stone-400 hover:text-stone-200'
+                ? 'border-[#6E8EA9] text-[#B3C7DC]'
+                : 'border-transparent text-[#8EA8C4] hover:text-white'
             }`}
           >
             <Users className="w-4 h-4" />
@@ -357,14 +357,14 @@ export const HostDashboard: React.FC<Props> = ({ guests, onGuestsUpdated }) => {
             onClick={() => setActiveTab('reminders')}
             className={`px-5 py-3 text-sm font-medium border-b-2 transition-all flex items-center space-x-2 relative ${
               activeTab === 'reminders'
-                ? 'border-amber-400 text-amber-300'
-                : 'border-transparent text-stone-400 hover:text-stone-200'
+                ? 'border-[#6E8EA9] text-[#B3C7DC]'
+                : 'border-transparent text-[#8EA8C4] hover:text-white'
             }`}
           >
-            <Mail className="w-4 h-4 text-amber-400" />
+            <Mail className="w-4 h-4 text-[#8EA8C4]" />
             <span>Automated Email Reminders</span>
             {pendingCount > 0 && (
-              <span className="ml-1 px-2 py-0.5 rounded-full bg-amber-500 text-stone-950 text-[10px] font-bold">
+              <span className="ml-1 px-2 py-0.5 rounded-full bg-[#6E8EA9] text-[#223A5E] text-[10px] font-bold">
                 {pendingCount} Pending
               </span>
             )}
@@ -374,8 +374,8 @@ export const HostDashboard: React.FC<Props> = ({ guests, onGuestsUpdated }) => {
             onClick={() => setActiveTab('catering')}
             className={`px-5 py-3 text-sm font-medium border-b-2 transition-all flex items-center space-x-2 ${
               activeTab === 'catering'
-                ? 'border-amber-400 text-amber-300'
-                : 'border-transparent text-stone-400 hover:text-stone-200'
+                ? 'border-[#6E8EA9] text-[#B3C7DC]'
+                : 'border-transparent text-[#8EA8C4] hover:text-white'
             }`}
           >
             <ChefHat className="w-4 h-4" />
@@ -387,29 +387,29 @@ export const HostDashboard: React.FC<Props> = ({ guests, onGuestsUpdated }) => {
         {activeTab === 'guests' && (
           <div className="space-y-4">
             {/* Filter Bar */}
-            <div className="flex flex-col sm:flex-row gap-4 items-center justify-between bg-stone-900 p-4 rounded-xl border border-stone-800">
+            <div className="flex flex-col sm:flex-row gap-4 items-center justify-between bg-[#223A5E] p-4 rounded-xl border border-[#6E8EA9]">
               <div className="relative w-full sm:w-80">
-                <Search className="w-4 h-4 text-stone-500 absolute left-3 top-3" />
+                <Search className="w-4 h-4 text-[#8EA8C4] absolute left-3 top-3" />
                 <input
                   type="text"
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
                   placeholder="Search guest name or email..."
-                  className="w-full bg-stone-950 border border-stone-800 rounded-lg pl-9 pr-4 py-2 text-xs text-stone-100 focus:outline-none focus:border-amber-400"
+                  className="w-full bg-[#223A5E] border border-[#6E8EA9] rounded-lg pl-9 pr-4 py-2 text-xs text-white focus:outline-none focus:border-[#8EA8C4]"
                 />
               </div>
 
               <div className="flex items-center space-x-2 w-full sm:w-auto">
-                <Filter className="w-4 h-4 text-stone-400 shrink-0" />
-                <div className="flex bg-stone-950 p-1 rounded-lg border border-stone-800">
+                <Filter className="w-4 h-4 text-[#8EA8C4] shrink-0" />
+                <div className="flex bg-[#223A5E] p-1 rounded-lg border border-[#6E8EA9]">
                   {(['all', 'attending', 'pending', 'declined'] as const).map((st) => (
                     <button
                       key={st}
                       onClick={() => setStatusFilter(st)}
                       className={`px-3 py-1 rounded-md text-xs uppercase tracking-wider transition-all ${
                         statusFilter === st
-                          ? 'bg-amber-500 text-stone-950 font-bold'
-                          : 'text-stone-400 hover:text-stone-200'
+                          ? 'bg-[#6E8EA9] text-[#223A5E] font-bold'
+                          : 'text-[#8EA8C4] hover:text-white'
                       }`}
                     >
                       {st}
@@ -420,10 +420,10 @@ export const HostDashboard: React.FC<Props> = ({ guests, onGuestsUpdated }) => {
             </div>
 
             {/* Table */}
-            <div className="bg-stone-900 rounded-2xl border border-stone-800 overflow-hidden shadow-xl">
+            <div className="bg-[#223A5E] rounded-2xl border border-[#6E8EA9] overflow-hidden shadow-xl">
               <div className="overflow-x-auto">
-                <table className="w-full text-left text-xs text-stone-300">
-                  <thead className="bg-stone-950 text-amber-200 uppercase tracking-wider text-[11px] border-b border-stone-800">
+                <table className="w-full text-left text-xs text-[#B3C7DC]">
+                  <thead className="bg-[#223A5E] text-[#B3C7DC] uppercase tracking-wider text-[11px] border-b border-[#6E8EA9]">
                     <tr>
                       <th className="p-4">Guest Name & Email</th>
                       <th className="p-4">Status</th>
@@ -434,29 +434,29 @@ export const HostDashboard: React.FC<Props> = ({ guests, onGuestsUpdated }) => {
                       <th className="p-4 text-right">Actions</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-stone-800/80">
+                  <tbody className="divide-y divide-[#6E8EA9]/80">
                     {filteredGuests.length === 0 ? (
                       <tr>
-                        <td colSpan={7} className="p-8 text-center text-stone-500 italic">
+                        <td colSpan={7} className="p-8 text-center text-[#8EA8C4] italic">
                           No guests match your criteria.
                         </td>
                       </tr>
                     ) : (
                       filteredGuests.map((g) => (
-                        <tr key={g.id} className="hover:bg-stone-800/50 transition-colors">
+                        <tr key={g.id} className="hover:bg-[#6E8EA9]/50 transition-colors">
                           <td className="p-4">
-                            <div className="font-medium text-stone-100 text-sm">{g.name}</div>
-                            <div className="text-stone-400 text-[11px]">{g.email}</div>
-                            {g.phone && <div className="text-stone-500 text-[10px]">{g.phone}</div>}
+                            <div className="font-medium text-white text-sm">{g.name}</div>
+                            <div className="text-[#8EA8C4] text-[11px]">{g.email}</div>
+                            {g.phone && <div className="text-[#8EA8C4] text-[10px]">{g.phone}</div>}
                           </td>
                           <td className="p-4">
                             <span
                               className={`inline-flex items-center px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider ${
                                 g.status === 'attending'
-                                  ? 'bg-emerald-950 text-emerald-300 border border-emerald-500/40'
+                                  ? 'bg-[#223A5E] text-[#B3C7DC] border border-[#6E8EA9]/40'
                                   : g.status === 'declined'
-                                  ? 'bg-rose-950 text-rose-300 border border-rose-500/40'
-                                  : 'bg-amber-950 text-amber-300 border border-amber-500/40'
+                                  ? 'bg-[#223A5E] text-[#B3C7DC] border border-[#8EA8C4]/40'
+                                  : 'bg-[#223A5E] text-[#B3C7DC] border border-[#8EA8C4]/40'
                               }`}
                             >
                               {g.status}
@@ -464,48 +464,48 @@ export const HostDashboard: React.FC<Props> = ({ guests, onGuestsUpdated }) => {
                           </td>
                           <td className="p-4">
                             {g.plusOneName ? (
-                              <span className="text-amber-200 font-medium">{g.plusOneName}</span>
+                              <span className="text-[#B3C7DC] font-medium">{g.plusOneName}</span>
                             ) : g.plusOneAllowed ? (
-                              <span className="text-stone-400 italic">Allowed (Not named)</span>
+                              <span className="text-[#8EA8C4] italic">Allowed (Not named)</span>
                             ) : (
-                              <span className="text-stone-600">No plus-one</span>
+                              <span className="text-[#8EA8C4]">No plus-one</span>
                             )}
                           </td>
                           <td className="p-4">
                             {g.status === 'attending' && g.menuSelection ? (
                               <div className="space-y-0.5 text-[11px]">
-                                <div className="text-stone-200">{g.menuSelection.starter}</div>
-                                <div className="text-amber-300 font-medium">{g.menuSelection.main}</div>
-                                <div className="text-stone-300">{g.menuSelection.dessert}</div>
+                                <div className="text-white">{g.menuSelection.starter}</div>
+                                <div className="text-[#B3C7DC] font-medium">{g.menuSelection.main}</div>
+                                <div className="text-[#B3C7DC]">{g.menuSelection.dessert}</div>
                               </div>
                             ) : (
-                              <span className="text-stone-500 italic">N/A</span>
+                              <span className="text-[#8EA8C4] italic">N/A</span>
                             )}
                           </td>
                           <td className="p-4 max-w-xs">
                             {g.dietaryRequirements ? (
-                              <span className="text-rose-300 font-medium bg-rose-950/60 px-2 py-1 rounded border border-rose-500/30 block">
+                              <span className="text-[#B3C7DC] font-medium bg-[#223A5E]/60 px-2 py-1 rounded border border-[#8EA8C4]/30 block">
                                 {g.dietaryRequirements}
                               </span>
                             ) : (
-                              <span className="text-stone-600">None</span>
+                              <span className="text-[#8EA8C4]">None</span>
                             )}
                           </td>
                           <td className="p-4">
                             {g.lastReminderSentAt ? (
-                              <div className="text-[11px] text-amber-200/90">
+                              <div className="text-[11px] text-[#B3C7DC]/90">
                                 <span>Sent: {g.lastReminderSentAt}</span>
-                                <span className="block text-[10px] text-stone-400">({g.reminderCount || 1} reminders)</span>
+                                <span className="block text-[10px] text-[#8EA8C4]">({g.reminderCount || 1} reminders)</span>
                               </div>
                             ) : (
-                              <span className="text-stone-500 text-[11px]">Never reminded</span>
+                              <span className="text-[#8EA8C4] text-[11px]">Never reminded</span>
                             )}
                           </td>
                           <td className="p-4 text-right space-x-2">
                             {g.status === 'pending' && (
                               <button
                                 onClick={() => handleSendReminders([g.id])}
-                                className="p-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-300"
+                                className="p-1.5 rounded-lg bg-[#6E8EA9]/20 hover:bg-[#6E8EA9]/30 text-[#B3C7DC]"
                                 title="Send Email Reminder Now"
                               >
                                 <Send className="w-3.5 h-3.5" />
@@ -513,14 +513,14 @@ export const HostDashboard: React.FC<Props> = ({ guests, onGuestsUpdated }) => {
                             )}
                             <button
                               onClick={() => handleOpenEdit(g)}
-                              className="p-1.5 rounded-lg bg-stone-800 hover:bg-stone-700 text-stone-300"
+                              className="p-1.5 rounded-lg bg-[#223A5E] hover:bg-[#6E8EA9] text-[#B3C7DC]"
                               title="Edit Guest"
                             >
                               <Edit3 className="w-3.5 h-3.5" />
                             </button>
                             <button
                               onClick={() => handleDeleteGuest(g.id)}
-                              className="p-1.5 rounded-lg bg-rose-950 hover:bg-rose-900 text-rose-300"
+                              className="p-1.5 rounded-lg bg-[#223A5E] hover:bg-[#223A5E] text-[#B3C7DC]"
                               title="Delete Guest"
                             >
                               <Trash2 className="w-3.5 h-3.5" />
@@ -540,19 +540,19 @@ export const HostDashboard: React.FC<Props> = ({ guests, onGuestsUpdated }) => {
         {activeTab === 'reminders' && (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
             {/* Left: Template Generator & Batch Trigger */}
-            <div className="lg:col-span-7 bg-stone-900 rounded-2xl border border-amber-500/30 p-6 space-y-6 shadow-xl">
-              <div className="flex items-center justify-between border-b border-stone-800 pb-4">
+            <div className="lg:col-span-7 bg-[#223A5E] rounded-2xl border border-[#8EA8C4]/30 p-6 space-y-6 shadow-xl">
+              <div className="flex items-center justify-between border-b border-[#6E8EA9] pb-4">
                 <div className="flex items-center space-x-2">
-                  <Mail className="w-5 h-5 text-amber-400" />
-                  <h3 className="text-xl font-serif text-amber-100">Automated Email Reminder Center</h3>
+                  <Mail className="w-5 h-5 text-[#8EA8C4]" />
+                  <h3 className="text-xl font-serif text-white">Automated Email Reminder Center</h3>
                 </div>
 
                 <div className="flex items-center space-x-2">
-                  <span className="text-xs text-stone-400">AI Tone:</span>
+                  <span className="text-xs text-[#8EA8C4]">AI Tone:</span>
                   <select
                     value={reminderTone}
                     onChange={(e) => setReminderTone(e.target.value as any)}
-                    className="bg-stone-950 border border-stone-700 rounded-lg px-2.5 py-1 text-xs text-amber-200"
+                    className="bg-[#223A5E] border border-[#6E8EA9] rounded-lg px-2.5 py-1 text-xs text-[#B3C7DC]"
                   >
                     <option value="warm">Warm & Caring</option>
                     <option value="gentle">Gentle & Friendly</option>
@@ -563,7 +563,7 @@ export const HostDashboard: React.FC<Props> = ({ guests, onGuestsUpdated }) => {
                   <button
                     onClick={handleGenerateAiReminder}
                     disabled={isAiGenerating}
-                    className="px-3 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-amber-300 text-xs font-semibold flex items-center space-x-1"
+                    className="px-3 py-1.5 rounded-lg bg-[#6E8EA9]/20 hover:bg-[#6E8EA9]/30 border border-[#6E8EA9]/40 text-[#B3C7DC] text-xs font-semibold flex items-center space-x-1"
                   >
                     <Sparkles className="w-3.5 h-3.5" />
                     <span>{isAiGenerating ? 'Drafting...' : 'Generate with AI'}</span>
@@ -574,30 +574,30 @@ export const HostDashboard: React.FC<Props> = ({ guests, onGuestsUpdated }) => {
               {/* Template Editor */}
               <div className="space-y-4">
                 <div>
-                  <label className="block text-xs text-stone-300 mb-1">Email Subject Line</label>
+                  <label className="block text-xs text-[#B3C7DC] mb-1">Email Subject Line</label>
                   <input
                     type="text"
                     value={reminderSubject}
                     onChange={(e) => setReminderSubject(e.target.value)}
-                    className="w-full bg-stone-950 border border-stone-800 rounded-xl px-3.5 py-2.5 text-xs text-stone-100 focus:outline-none focus:border-amber-400"
+                    className="w-full bg-[#223A5E] border border-[#6E8EA9] rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#8EA8C4]"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs text-stone-300 mb-1">
-                    Email Message Body (Available tags: <code className="text-amber-300">{"{{guest_name}}"}</code>, <code className="text-amber-300">{"{{deadline}}"}</code>, <code className="text-amber-300">{"{{bride_groom}}"}</code>)
+                  <label className="block text-xs text-[#B3C7DC] mb-1">
+                    Email Message Body (Available tags: <code className="text-[#B3C7DC]">{"{{guest_name}}"}</code>, <code className="text-[#B3C7DC]">{"{{deadline}}"}</code>, <code className="text-[#B3C7DC]">{"{{bride_groom}}"}</code>)
                   </label>
                   <textarea
                     rows={8}
                     value={reminderBody}
                     onChange={(e) => setReminderBody(e.target.value)}
-                    className="w-full bg-stone-950 border border-stone-800 rounded-xl px-3.5 py-2.5 text-xs text-stone-100 font-mono leading-relaxed focus:outline-none focus:border-amber-400"
+                    className="w-full bg-[#223A5E] border border-[#6E8EA9] rounded-xl px-3.5 py-2.5 text-xs text-white font-mono leading-relaxed focus:outline-none focus:border-[#8EA8C4]"
                   />
                 </div>
               </div>
 
               {/* Action Buttons */}
-              <div className="pt-2 border-t border-stone-800 flex items-center justify-between">
+              <div className="pt-2 border-t border-[#6E8EA9] flex items-center justify-between">
                 <button
                   onClick={() => {
                     const sample = guests.find((g) => g.status === 'pending') || guests[0];
@@ -607,7 +607,7 @@ export const HostDashboard: React.FC<Props> = ({ guests, onGuestsUpdated }) => {
                       body: reminderBody.replace(/\{\{guest_name\}\}/g, sample.name).replace(/\{\{deadline\}\}/g, 'October 1st').replace(/\{\{bride_groom\}\}/g, 'Tia & Keshav')
                     });
                   }}
-                  className="px-4 py-2 rounded-xl bg-stone-950 hover:bg-stone-800 text-stone-300 text-xs flex items-center space-x-1 border border-stone-700"
+                  className="px-4 py-2 rounded-xl bg-[#223A5E] hover:bg-[#6E8EA9] text-[#B3C7DC] text-xs flex items-center space-x-1 border border-[#6E8EA9]"
                 >
                   <Eye className="w-3.5 h-3.5" />
                   <span>Preview Email Rendering</span>
@@ -616,7 +616,7 @@ export const HostDashboard: React.FC<Props> = ({ guests, onGuestsUpdated }) => {
                 <button
                   onClick={() => handleSendReminders()}
                   disabled={isSendingReminders || pendingCount === 0}
-                  className="px-6 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 disabled:opacity-50 text-stone-950 text-xs font-bold flex items-center space-x-2 shadow-lg transition-all"
+                  className="px-6 py-3 rounded-xl bg-[#6E8EA9] hover:bg-[#6E8EA9] disabled:opacity-50 text-[#223A5E] text-xs font-bold flex items-center space-x-2 shadow-lg transition-all"
                 >
                   <Send className="w-4 h-4" />
                   <span>{isSendingReminders ? 'Sending...' : `Send Batch Reminders to ${pendingCount} Pending Guests`}</span>
@@ -626,29 +626,29 @@ export const HostDashboard: React.FC<Props> = ({ guests, onGuestsUpdated }) => {
 
             {/* Right: Live Delivery History Logs */}
             <div className="lg:col-span-5 space-y-4">
-              <div className="bg-stone-900 rounded-2xl border border-stone-800 p-6 space-y-4 shadow-xl max-h-[520px] overflow-y-auto">
-                <h3 className="text-lg font-serif text-amber-100 flex items-center justify-between border-b border-stone-800 pb-3">
+              <div className="bg-[#223A5E] rounded-2xl border border-[#6E8EA9] p-6 space-y-4 shadow-xl max-h-[520px] overflow-y-auto">
+                <h3 className="text-lg font-serif text-white flex items-center justify-between border-b border-[#6E8EA9] pb-3">
                   <span>Sent Email Reminder Logs</span>
-                  <span className="text-xs text-stone-400 font-mono">{reminderLogs.length} total</span>
+                  <span className="text-xs text-[#8EA8C4] font-mono">{reminderLogs.length} total</span>
                 </h3>
 
                 {reminderLogs.length === 0 ? (
-                  <p className="text-xs text-stone-500 italic py-6 text-center">
+                  <p className="text-xs text-[#8EA8C4] italic py-6 text-center">
                     No email reminders dispatched yet. Click "Send Batch Reminders" to simulate notifications.
                   </p>
                 ) : (
                   <div className="space-y-3">
                     {reminderLogs.map((log) => (
-                      <div key={log.id} className="bg-stone-950 border border-stone-800 rounded-xl p-3.5 text-xs space-y-1">
+                      <div key={log.id} className="bg-[#223A5E] border border-[#6E8EA9] rounded-xl p-3.5 text-xs space-y-1">
                         <div className="flex items-center justify-between">
-                          <span className="font-semibold text-amber-200">{log.recipientName}</span>
-                          <span className="text-[10px] text-emerald-400 font-mono uppercase bg-emerald-950/80 px-2 py-0.5 rounded border border-emerald-500/30">
+                          <span className="font-semibold text-[#B3C7DC]">{log.recipientName}</span>
+                          <span className="text-[10px] text-[#8EA8C4] font-mono uppercase bg-[#223A5E]/80 px-2 py-0.5 rounded border border-[#6E8EA9]/30">
                             {log.status}
                           </span>
                         </div>
-                        <p className="text-stone-400 text-[11px] truncate">{log.recipientEmail}</p>
-                        <p className="text-stone-300 text-[11px] pt-1">Subject: "{log.subject}"</p>
-                        <p className="text-[10px] text-stone-500 text-right pt-1">{log.sentAt}</p>
+                        <p className="text-[#8EA8C4] text-[11px] truncate">{log.recipientEmail}</p>
+                        <p className="text-[#B3C7DC] text-[11px] pt-1">Subject: "{log.subject}"</p>
+                        <p className="text-[10px] text-[#8EA8C4] text-right pt-1">{log.sentAt}</p>
                       </div>
                     ))}
                   </div>
@@ -663,18 +663,18 @@ export const HostDashboard: React.FC<Props> = ({ guests, onGuestsUpdated }) => {
           <div className="space-y-8">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {/* Starters Count */}
-              <div className="bg-stone-900 rounded-2xl border border-stone-800 p-6 space-y-4 shadow-xl">
-                <h3 className="text-xl font-serif text-amber-200 border-b border-stone-800 pb-3">
+              <div className="bg-[#223A5E] rounded-2xl border border-[#6E8EA9] p-6 space-y-4 shadow-xl">
+                <h3 className="text-xl font-serif text-[#B3C7DC] border-b border-[#6E8EA9] pb-3">
                   Starters Orders
                 </h3>
                 <div className="space-y-3">
                   {Object.keys(starterCounts).length === 0 ? (
-                    <p className="text-xs text-stone-500 italic">No starter choices received yet.</p>
+                    <p className="text-xs text-[#8EA8C4] italic">No starter choices received yet.</p>
                   ) : (
                     Object.entries(starterCounts).map(([item, count]) => (
-                      <div key={item} className="flex items-center justify-between bg-stone-950 p-3 rounded-xl border border-stone-800">
-                        <span className="text-xs text-stone-200 font-medium">{item}</span>
-                        <span className="text-sm font-bold text-amber-300 bg-amber-500/20 px-3 py-1 rounded-full">{count}</span>
+                      <div key={item} className="flex items-center justify-between bg-[#223A5E] p-3 rounded-xl border border-[#6E8EA9]">
+                        <span className="text-xs text-white font-medium">{item}</span>
+                        <span className="text-sm font-bold text-[#B3C7DC] bg-[#6E8EA9]/20 px-3 py-1 rounded-full">{count}</span>
                       </div>
                     ))
                   )}
@@ -682,18 +682,18 @@ export const HostDashboard: React.FC<Props> = ({ guests, onGuestsUpdated }) => {
               </div>
 
               {/* Mains Count */}
-              <div className="bg-stone-900 rounded-2xl border border-stone-800 p-6 space-y-4 shadow-xl">
-                <h3 className="text-xl font-serif text-amber-200 border-b border-stone-800 pb-3">
+              <div className="bg-[#223A5E] rounded-2xl border border-[#6E8EA9] p-6 space-y-4 shadow-xl">
+                <h3 className="text-xl font-serif text-[#B3C7DC] border-b border-[#6E8EA9] pb-3">
                   Mains & Roasts Orders
                 </h3>
                 <div className="space-y-3">
                   {Object.keys(mainCounts).length === 0 ? (
-                    <p className="text-xs text-stone-500 italic">No main choices received yet.</p>
+                    <p className="text-xs text-[#8EA8C4] italic">No main choices received yet.</p>
                   ) : (
                     Object.entries(mainCounts).map(([item, count]) => (
-                      <div key={item} className="flex items-center justify-between bg-stone-950 p-3 rounded-xl border border-stone-800">
-                        <span className="text-xs text-stone-200 font-medium">{item}</span>
-                        <span className="text-sm font-bold text-amber-300 bg-amber-500/20 px-3 py-1 rounded-full">{count}</span>
+                      <div key={item} className="flex items-center justify-between bg-[#223A5E] p-3 rounded-xl border border-[#6E8EA9]">
+                        <span className="text-xs text-white font-medium">{item}</span>
+                        <span className="text-sm font-bold text-[#B3C7DC] bg-[#6E8EA9]/20 px-3 py-1 rounded-full">{count}</span>
                       </div>
                     ))
                   )}
@@ -701,18 +701,18 @@ export const HostDashboard: React.FC<Props> = ({ guests, onGuestsUpdated }) => {
               </div>
 
               {/* Desserts Count */}
-              <div className="bg-stone-900 rounded-2xl border border-stone-800 p-6 space-y-4 shadow-xl">
-                <h3 className="text-xl font-serif text-amber-200 border-b border-stone-800 pb-3">
+              <div className="bg-[#223A5E] rounded-2xl border border-[#6E8EA9] p-6 space-y-4 shadow-xl">
+                <h3 className="text-xl font-serif text-[#B3C7DC] border-b border-[#6E8EA9] pb-3">
                   Dessert Orders
                 </h3>
                 <div className="space-y-3">
                   {Object.keys(dessertCounts).length === 0 ? (
-                    <p className="text-xs text-stone-500 italic">No dessert choices received yet.</p>
+                    <p className="text-xs text-[#8EA8C4] italic">No dessert choices received yet.</p>
                   ) : (
                     Object.entries(dessertCounts).map(([item, count]) => (
-                      <div key={item} className="flex items-center justify-between bg-stone-950 p-3 rounded-xl border border-stone-800">
-                        <span className="text-xs text-stone-200 font-medium">{item}</span>
-                        <span className="text-sm font-bold text-amber-300 bg-amber-500/20 px-3 py-1 rounded-full">{count}</span>
+                      <div key={item} className="flex items-center justify-between bg-[#223A5E] p-3 rounded-xl border border-[#6E8EA9]">
+                        <span className="text-xs text-white font-medium">{item}</span>
+                        <span className="text-sm font-bold text-[#B3C7DC] bg-[#6E8EA9]/20 px-3 py-1 rounded-full">{count}</span>
                       </div>
                     ))
                   )}
@@ -721,22 +721,22 @@ export const HostDashboard: React.FC<Props> = ({ guests, onGuestsUpdated }) => {
             </div>
 
             {/* Dietary Restrictions List */}
-            <div className="bg-stone-900 rounded-2xl border border-amber-500/30 p-6 space-y-4 shadow-xl">
-              <h3 className="text-xl font-serif text-amber-100 flex items-center gap-2">
-                <AlertCircle className="w-5 h-5 text-rose-400" />
+            <div className="bg-[#223A5E] rounded-2xl border border-[#8EA8C4]/30 p-6 space-y-4 shadow-xl">
+              <h3 className="text-xl font-serif text-white flex items-center gap-2">
+                <AlertCircle className="w-5 h-5 text-[#8EA8C4]" />
                 <span>Dietary Restrictions & Allergies Summary</span>
               </h3>
 
               {dietaryList.length === 0 ? (
-                <p className="text-xs text-stone-500 italic">No dietary restrictions reported.</p>
+                <p className="text-xs text-[#8EA8C4] italic">No dietary restrictions reported.</p>
               ) : (
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                   {dietaryList.map((item, idx) => (
-                    <div key={idx} className="bg-stone-950 p-4 rounded-xl border border-rose-500/30 flex items-start space-x-3 text-xs">
-                      <div className="p-2 rounded-lg bg-rose-500/10 text-rose-400 shrink-0">!</div>
+                    <div key={idx} className="bg-[#223A5E] p-4 rounded-xl border border-[#8EA8C4]/30 flex items-start space-x-3 text-xs">
+                      <div className="p-2 rounded-lg bg-[#6E8EA9]/10 text-[#8EA8C4] shrink-0">!</div>
                       <div>
-                        <div className="font-semibold text-stone-100">{item.guest}</div>
-                        <div className="text-rose-300 font-medium mt-0.5">{item.notes}</div>
+                        <div className="font-semibold text-white">{item.guest}</div>
+                        <div className="text-[#B3C7DC] font-medium mt-0.5">{item.notes}</div>
                       </div>
                     </div>
                   ))}
@@ -753,58 +753,58 @@ export const HostDashboard: React.FC<Props> = ({ guests, onGuestsUpdated }) => {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="fixed inset-0 z-50 bg-stone-950/90 backdrop-blur-md flex items-center justify-center p-4"
+              className="fixed inset-0 z-50 bg-[#223A5E]/90 backdrop-blur-md flex items-center justify-center p-4"
             >
-              <div className="bg-stone-900 border border-amber-500/30 rounded-2xl max-w-md w-full p-6 space-y-6 shadow-2xl">
-                <div className="flex items-center justify-between border-b border-stone-800 pb-3">
-                  <h3 className="text-xl font-serif text-amber-100">
+              <div className="bg-[#223A5E] border border-[#8EA8C4]/30 rounded-2xl max-w-md w-full p-6 space-y-6 shadow-2xl">
+                <div className="flex items-center justify-between border-b border-[#6E8EA9] pb-3">
+                  <h3 className="text-xl font-serif text-white">
                     {editingGuest ? 'Edit Guest Details' : 'Add New Guest'}
                   </h3>
-                  <button onClick={() => setShowAddGuestModal(false)} className="text-stone-400 hover:text-white">X</button>
+                  <button onClick={() => setShowAddGuestModal(false)} className="text-[#8EA8C4] hover:text-white">X</button>
                 </div>
 
                 <form onSubmit={handleSaveGuest} className="space-y-4 text-xs">
                   <div>
-                    <label className="block text-stone-300 mb-1">Full Name</label>
+                    <label className="block text-[#B3C7DC] mb-1">Full Name</label>
                     <input
                       type="text"
                       required
                       value={formName}
                       onChange={(e) => setFormName(e.target.value)}
                       placeholder="e.g. Sarah Naidoo"
-                      className="w-full bg-stone-950 border border-stone-800 rounded-xl px-3.5 py-2 text-stone-100 focus:outline-none focus:border-amber-400"
+                      className="w-full bg-[#223A5E] border border-[#6E8EA9] rounded-xl px-3.5 py-2 text-white focus:outline-none focus:border-[#8EA8C4]"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-stone-300 mb-1">Email Address</label>
+                    <label className="block text-[#B3C7DC] mb-1">Email Address</label>
                     <input
                       type="email"
                       required
                       value={formEmail}
                       onChange={(e) => setFormEmail(e.target.value)}
                       placeholder="e.g. sarah@example.com"
-                      className="w-full bg-stone-950 border border-stone-800 rounded-xl px-3.5 py-2 text-stone-100 focus:outline-none focus:border-amber-400"
+                      className="w-full bg-[#223A5E] border border-[#6E8EA9] rounded-xl px-3.5 py-2 text-white focus:outline-none focus:border-[#8EA8C4]"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-stone-300 mb-1">Phone Number (Optional)</label>
+                    <label className="block text-[#B3C7DC] mb-1">Phone Number (Optional)</label>
                     <input
                       type="text"
                       value={formPhone}
                       onChange={(e) => setFormPhone(e.target.value)}
                       placeholder="+27 82 123 4567"
-                      className="w-full bg-stone-950 border border-stone-800 rounded-xl px-3.5 py-2 text-stone-100 focus:outline-none focus:border-amber-400"
+                      className="w-full bg-[#223A5E] border border-[#6E8EA9] rounded-xl px-3.5 py-2 text-white focus:outline-none focus:border-[#8EA8C4]"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-stone-300 mb-1">RSVP Status</label>
+                    <label className="block text-[#B3C7DC] mb-1">RSVP Status</label>
                     <select
                       value={formStatus}
                       onChange={(e) => setFormStatus(e.target.value as any)}
-                      className="w-full bg-stone-950 border border-stone-800 rounded-xl px-3.5 py-2 text-stone-100 focus:outline-none focus:border-amber-400"
+                      className="w-full bg-[#223A5E] border border-[#6E8EA9] rounded-xl px-3.5 py-2 text-white focus:outline-none focus:border-[#8EA8C4]"
                     >
                       <option value="pending">Pending</option>
                       <option value="attending">Attending</option>
@@ -820,7 +820,7 @@ export const HostDashboard: React.FC<Props> = ({ guests, onGuestsUpdated }) => {
                         onChange={(e) => setFormPlusOne(e.target.checked)}
                         className="w-4 h-4 accent-amber-500 rounded"
                       />
-                      <span className="text-stone-300">Allow Plus-One Guest</span>
+                      <span className="text-[#B3C7DC]">Allow Plus-One Guest</span>
                     </label>
 
                     {formPlusOne && (
@@ -829,22 +829,22 @@ export const HostDashboard: React.FC<Props> = ({ guests, onGuestsUpdated }) => {
                         value={formPlusOneName}
                         onChange={(e) => setFormPlusOneName(e.target.value)}
                         placeholder="Plus-one full name"
-                        className="w-full bg-stone-950 border border-stone-800 rounded-xl px-3.5 py-2 mt-2 text-stone-100 focus:outline-none focus:border-amber-400"
+                        className="w-full bg-[#223A5E] border border-[#6E8EA9] rounded-xl px-3.5 py-2 mt-2 text-white focus:outline-none focus:border-[#8EA8C4]"
                       />
                     )}
                   </div>
 
-                  <div className="pt-4 border-t border-stone-800 flex justify-end space-x-2">
+                  <div className="pt-4 border-t border-[#6E8EA9] flex justify-end space-x-2">
                     <button
                       type="button"
                       onClick={() => setShowAddGuestModal(false)}
-                      className="px-4 py-2 rounded-xl bg-stone-800 text-stone-300 hover:bg-stone-700"
+                      className="px-4 py-2 rounded-xl bg-[#223A5E] text-[#B3C7DC] hover:bg-[#6E8EA9]"
                     >
                       Cancel
                     </button>
                     <button
                       type="submit"
-                      className="px-5 py-2 rounded-xl bg-amber-500 text-stone-950 font-bold hover:bg-amber-400"
+                      className="px-5 py-2 rounded-xl bg-[#6E8EA9] text-[#223A5E] font-bold hover:bg-[#6E8EA9]"
                     >
                       Save Guest
                     </button>
@@ -862,21 +862,21 @@ export const HostDashboard: React.FC<Props> = ({ guests, onGuestsUpdated }) => {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="fixed inset-0 z-50 bg-stone-950/90 backdrop-blur-md flex items-center justify-center p-4"
+              className="fixed inset-0 z-50 bg-[#223A5E]/90 backdrop-blur-md flex items-center justify-center p-4"
             >
-              <div className="bg-stone-900 border border-amber-500/30 rounded-2xl max-w-lg w-full p-6 space-y-4 shadow-2xl text-xs">
-                <div className="flex items-center justify-between border-b border-stone-800 pb-3">
-                  <h3 className="text-lg font-serif text-amber-100">Live Email Preview</h3>
-                  <button onClick={() => setPreviewEmail(null)} className="text-stone-400 hover:text-white">X</button>
+              <div className="bg-[#223A5E] border border-[#8EA8C4]/30 rounded-2xl max-w-lg w-full p-6 space-y-4 shadow-2xl text-xs">
+                <div className="flex items-center justify-between border-b border-[#6E8EA9] pb-3">
+                  <h3 className="text-lg font-serif text-white">Live Email Preview</h3>
+                  <button onClick={() => setPreviewEmail(null)} className="text-[#8EA8C4] hover:text-white">X</button>
                 </div>
 
-                <div className="bg-stone-950 p-4 rounded-xl border border-stone-800 space-y-3 font-sans">
-                  <div className="border-b border-stone-800 pb-2 space-y-1 text-[11px] text-stone-400">
+                <div className="bg-[#223A5E] p-4 rounded-xl border border-[#6E8EA9] space-y-3 font-sans">
+                  <div className="border-b border-[#6E8EA9] pb-2 space-y-1 text-[11px] text-[#8EA8C4]">
                     <p><strong>To:</strong> {previewEmail.recipientName}</p>
                     <p><strong>From:</strong> Tia & Keshav &lt;wedding@tiakeshav.co.za&gt;</p>
                     <p><strong>Subject:</strong> {previewEmail.subject}</p>
                   </div>
-                  <div className="text-stone-200 whitespace-pre-line leading-relaxed text-xs">
+                  <div className="text-white whitespace-pre-line leading-relaxed text-xs">
                     {previewEmail.body}
                   </div>
                 </div>
@@ -884,7 +884,7 @@ export const HostDashboard: React.FC<Props> = ({ guests, onGuestsUpdated }) => {
                 <div className="flex justify-end pt-2">
                   <button
                     onClick={() => setPreviewEmail(null)}
-                    className="px-5 py-2 rounded-xl bg-amber-500 text-stone-950 font-bold hover:bg-amber-400 text-xs"
+                    className="px-5 py-2 rounded-xl bg-[#6E8EA9] text-[#223A5E] font-bold hover:bg-[#6E8EA9] text-xs"
                   >
                     Close Preview
                   </button>
