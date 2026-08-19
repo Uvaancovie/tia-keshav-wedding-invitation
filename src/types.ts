@@ -51,6 +51,8 @@ export interface GalleryPhoto {
   uploadedBy?: string;
   likes: number;
   date: string;
+  objectPosition?: string;
+  orientation?: 'portrait' | 'landscape';
 }
 
 export interface EmailReminderLog {

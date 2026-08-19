@@ -2,6 +2,7 @@
 import { motion, AnimatePresence } from 'motion/react';
 import { Camera, Heart, Plus, X, Upload } from 'lucide-react';
 import { GalleryPhoto } from '../types';
+import { CroppedPhoto } from './CroppedPhoto';
 
 interface Props {
   photos: GalleryPhoto[];
@@ -160,8 +161,8 @@ export const PhotoGallerySection: React.FC<Props> = ({ photos, onPhotoAdded }) =
           ))}
         </div>
 
-        {/* Photo Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {/* Photo Grid — portrait vs landscape frames keep faces in crop */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
           {filteredPhotos.map((photo) => (
             <motion.div
               key={photo.id}
@@ -172,12 +173,18 @@ export const PhotoGallerySection: React.FC<Props> = ({ photos, onPhotoAdded }) =
               onClick={() => setSelectedPhoto(photo)}
               className="bg-white rounded-2xl overflow-hidden border border-[#B3C7DC] hover:border-[#8EA8C4] shadow-sm cursor-pointer group flex flex-col"
             >
-              <div className="relative aspect-4/3 overflow-hidden bg-[#FFFFFF]">
-                <img
+              <div
+                className={`relative overflow-hidden bg-[#F4F6FA] ${
+                  photo.orientation === 'portrait'
+                    ? 'aspect-[3/4] sm:aspect-[4/5]'
+                    : 'aspect-[4/3] sm:aspect-[3/2]'
+                }`}
+              >
+                <CroppedPhoto
                   src={photo.url}
                   alt={photo.title}
-                  referrerPolicy="no-referrer"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  objectPosition={photo.objectPosition}
+                  className="group-hover:scale-105 transition-transform duration-500"
                 />
 
                 <button
@@ -231,12 +238,12 @@ export const PhotoGallerySection: React.FC<Props> = ({ photos, onPhotoAdded }) =
                   <X className="w-5 h-5" />
                 </button>
 
-                <div className="relative bg-[#223A5E] min-h-[360px] lg:min-h-0 flex items-center justify-center p-4 sm:p-6 overflow-hidden">
+                <div className="relative bg-[#223A5E] min-h-[42vh] sm:min-h-[360px] lg:min-h-0 flex items-center justify-center p-3 sm:p-6 overflow-hidden">
                   <img
                     src={selectedPhoto.url}
                     alt={selectedPhoto.title}
                     referrerPolicy="no-referrer"
-                    className="w-full h-full max-w-full max-h-full object-contain drop-shadow-2xl"
+                    className="w-full h-full max-w-full max-h-[52vh] lg:max-h-full object-contain object-center drop-shadow-2xl"
                   />
                   <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#223A5E]/70 to-transparent" />
                 </div>

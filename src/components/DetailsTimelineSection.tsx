@@ -1,7 +1,8 @@
 ﻿import React from 'react';
 import { motion } from 'motion/react';
 import { MapPin, AlertTriangle, Shirt, ExternalLink, Sun, Building2 } from 'lucide-react';
-import { WEDDING_DETAILS, DAY_TIMELINE } from '../data/weddingData';
+import { COUPLE_ASSETS, WEDDING_DETAILS, DAY_TIMELINE } from '../data/weddingData';
+import { CroppedPhoto } from './CroppedPhoto';
 
 export const DetailsTimelineSection: React.FC = () => {
   return (
@@ -29,13 +30,11 @@ export const DetailsTimelineSection: React.FC = () => {
             viewport={{ once: true }}
             className="bg-white/90 rounded-2xl p-6 sm:p-8 border border-[#B3C7DC] shadow-sm flex flex-col justify-between"
           >
-            <div className="relative rounded-xl overflow-hidden aspect-video mb-5 border border-[#B3C7DC]">
-              <img
-                src="/WhatsApp%20Image%202026-08-15%20at%2016.43.43%20(1).jpeg"
+            <div className="relative rounded-xl overflow-hidden aspect-[4/3] sm:aspect-video mb-5 border border-[#B3C7DC]">
+              <CroppedPhoto
+                src={COUPLE_ASSETS.beachWalk.src}
                 alt="Ceremony venue preview"
-                referrerPolicy="no-referrer"
-                loading="lazy"
-                className="w-full h-full object-cover"
+                objectPosition={COUPLE_ASSETS.beachWalk.objectPosition}
               />
             </div>
             <div className="space-y-4">
@@ -83,13 +82,11 @@ export const DetailsTimelineSection: React.FC = () => {
             transition={{ delay: 0.1 }}
             className="bg-white/90 rounded-2xl p-6 sm:p-8 border border-[#B3C7DC] shadow-sm flex flex-col justify-between"
           >
-            <div className="relative rounded-xl overflow-hidden aspect-video mb-5 border border-[#B3C7DC]">
-              <img
-                src="/WhatsApp%20Image%202026-08-15%20at%2016.43.43%20(2).jpeg"
+            <div className="relative rounded-xl overflow-hidden aspect-[4/3] sm:aspect-video mb-5 border border-[#B3C7DC]">
+              <CroppedPhoto
+                src={COUPLE_ASSETS.marryMeBar.src}
                 alt="Reception venue preview"
-                referrerPolicy="no-referrer"
-                loading="lazy"
-                className="w-full h-full object-cover"
+                objectPosition={COUPLE_ASSETS.marryMeBar.objectPosition}
               />
             </div>
             <div className="space-y-4">

@@ -1,6 +1,7 @@
 ﻿import React from 'react';
 import { Phone, Mail, Tag, Check, MapPin, ExternalLink } from 'lucide-react';
-import { WEDDING_DETAILS } from '../data/weddingData';
+import { COUPLE_ASSETS, WEDDING_DETAILS } from '../data/weddingData';
+import { CroppedPhoto } from './CroppedPhoto';
 
 export const AccommodationSection: React.FC = () => {
   return (
@@ -71,12 +72,11 @@ export const AccommodationSection: React.FC = () => {
 
             {/* Hotel Image / Call out side */}
             <div className="md:col-span-5 flex flex-col justify-between space-y-4 font-sans">
-              <div className="rounded-2xl overflow-hidden border border-[#B3C7DC] aspect-video md:aspect-square relative shadow-sm">
-                <img
-                  src="/WhatsApp%20Image%202026-08-15%20at%2016.43.44%20(1).jpeg"
-                  alt="Salt Rock Hotel"
-                  referrerPolicy="no-referrer"
-                  className="w-full h-full object-cover"
+              <div className="rounded-2xl overflow-hidden border border-[#B3C7DC] aspect-[4/3] sm:aspect-video md:aspect-square relative shadow-sm">
+                <CroppedPhoto
+                  src={COUPLE_ASSETS.oceanBalcony.src}
+                  alt="Ocean views at Salt Rock"
+                  objectPosition={COUPLE_ASSETS.oceanBalcony.objectPosition}
                 />
                 <div className="absolute bottom-3 left-3 right-3 bg-[#F4F6FA]/90 backdrop-blur-md rounded-xl p-2.5 text-center text-xs text-[#223A5E] border border-[#B3C7DC] font-serif">
                   Direct Beachfront Access & Ocean Views

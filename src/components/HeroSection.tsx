@@ -1,7 +1,8 @@
 ﻿import React, { useState, useEffect } from 'react';
 import { motion } from 'motion/react';
-import { Calendar, MapPin, Heart, ChevronDown, Clock, Download, Image as ImageIcon } from 'lucide-react';
-import { WEDDING_DETAILS } from '../data/weddingData';
+import { Calendar, MapPin, ChevronDown, Clock, Download, Image as ImageIcon } from 'lucide-react';
+import { COUPLE_ASSETS, WEDDING_DETAILS } from '../data/weddingData';
+import { CroppedPhoto } from './CroppedPhoto';
 
 interface Props {
   onDetailsClick: () => void;
@@ -100,12 +101,12 @@ END:VCALENDAR`;
           transition={{ duration: 0.8, delay: 0.2 }}
           className="relative max-w-3xl mx-auto rounded-3xl overflow-hidden border border-[#B3C7DC] shadow-xl bg-white/60 p-3"
         >
-          <div className="aspect-[21/9] sm:aspect-[2.4/1] rounded-2xl overflow-hidden relative">
-            <img
-              src="/WhatsApp%20Image%202026-08-15%20at%2016.43.43.jpeg"
-              alt="Salt Rock Wedding"
-              referrerPolicy="no-referrer"
-              className="w-full h-full object-cover object-center"
+          <div className="aspect-[4/5] sm:aspect-[16/9] lg:aspect-[2.2/1] rounded-2xl overflow-hidden relative">
+            <CroppedPhoto
+              src={COUPLE_ASSETS.roseHeart.src}
+              alt="Tia and Keshav at their beach proposal"
+              objectPosition={COUPLE_ASSETS.roseHeart.objectPosition}
+              loading="eager"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#223A5E]/60 via-transparent to-transparent flex items-end p-4 sm:p-6">
               <p className="text-white text-[10px] sm:text-xs uppercase tracking-[0.25em] font-sans leading-snug">

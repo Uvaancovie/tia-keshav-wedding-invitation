@@ -6,8 +6,9 @@ import { DetailsTimelineSection } from './components/DetailsTimelineSection';
 import { MenuSection } from './components/MenuSection';
 import { AccommodationSection } from './components/AccommodationSection';
 import { PhotoGallerySection } from './components/PhotoGallerySection';
-import { INITIAL_PHOTOS, WEDDING_DETAILS } from './data/weddingData';
+import { COUPLE_ASSETS, INITIAL_PHOTOS } from './data/weddingData';
 import { GalleryPhoto } from './types';
+import { CroppedPhoto } from './components/CroppedPhoto';
 import { Heart, Mail } from 'lucide-react';
 
 export default function App() {
@@ -72,25 +73,24 @@ export default function App() {
       {/* Footer */}
       <footer className="bg-[#FFFFFF] border-t border-[#B3C7DC] py-12 text-center text-xs text-[#8EA8C4]">
         <div className="max-w-4xl mx-auto px-4 space-y-4">
-          <div className="grid grid-cols-2 gap-3 sm:gap-4 max-w-2xl mx-auto pb-4">
-            <div className="rounded-xl overflow-hidden border border-[#B3C7DC] aspect-square sm:aspect-[4/3]">
-              <img
-                src="/WhatsApp%20Image%202026-08-15%20at%2016.43.43.jpeg"
-                alt="Wedding memory"
-                referrerPolicy="no-referrer"
-                loading="lazy"
-                className="w-full h-full object-cover"
-              />
-            </div>
-            <div className="rounded-xl overflow-hidden border border-[#B3C7DC] aspect-square sm:aspect-[4/3]">
-              <img
-                src="/WhatsApp%20Image%202026-08-15%20at%2016.43.44.jpeg"
-                alt="Wedding memory"
-                referrerPolicy="no-referrer"
-                loading="lazy"
-                className="w-full h-full object-cover"
-              />
-            </div>
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 max-w-3xl mx-auto pb-4">
+            {[
+              { ...COUPLE_ASSETS.familyBench, alt: 'Tia, Keshav and family' },
+              { ...COUPLE_ASSETS.gardenArch, alt: 'Tia and Keshav under the lights' },
+              { ...COUPLE_ASSETS.beachHug, alt: 'Beachside embrace' },
+              { ...COUPLE_ASSETS.holdingHands, alt: 'Tia and Keshav holding hands' },
+            ].map((photo) => (
+              <div
+                key={photo.src}
+                className="relative rounded-xl overflow-hidden border border-[#B3C7DC] aspect-square sm:aspect-[4/5]"
+              >
+                <CroppedPhoto
+                  src={photo.src}
+                  alt={photo.alt}
+                  objectPosition={photo.objectPosition}
+                />
+              </div>
+            ))}
           </div>
 
           <div className="flex items-center justify-center space-x-2 text-[#223A5E] font-serif text-2xl">
