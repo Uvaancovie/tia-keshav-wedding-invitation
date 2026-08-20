@@ -5,8 +5,8 @@ export const WEDDING_DETAILS = {
   groom: 'Keshav',
   date: '2027-02-13',
   dateFormatted: 'Saturday, 13 February 2027',
-  rsvpDeadline: '01 October',
-  rsvpDeadlineISO: '2026-10-01',
+  rsvpDeadline: '20 September',
+  rsvpDeadlineISO: '2026-09-20',
   venues: {
     ceremony: {
       name: 'Salt Rock Hotel',

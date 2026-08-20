@@ -37,7 +37,7 @@ export const HostDashboard: React.FC<Props> = ({ guests, onGuestsUpdated }) => {
 
   // Automated Email Reminder State
   const [reminderTone, setReminderTone] = useState<'warm' | 'gentle' | 'formal' | 'playful'>('warm');
-  const [reminderSubject, setReminderSubject] = useState(`Friendly Reminder: Tia & Keshav's Wedding RSVP (Deadline Oct 1st)`);
+  const [reminderSubject, setReminderSubject] = useState(`Friendly Reminder: Tia & Keshav's Wedding RSVP (Deadline Sep 20th)`);
   const [reminderBody, setReminderBody] = useState(
     `Dear {{guest_name}},\n\nWe are so excited for our upcoming wedding celebration at Salt Rock on February 13th, 2027!\n\nThis is a gentle reminder to please confirm your RSVP and select your menu preferences by {{deadline}} so we can finalize catering arrangements with Salt Rock Hotel & Country Club.\n\nKindly visit our wedding website to respond.\n\nWith love,\n{{bride_groom}}`
   );
@@ -604,7 +604,7 @@ export const HostDashboard: React.FC<Props> = ({ guests, onGuestsUpdated }) => {
                     setPreviewEmail({
                       recipientName: sample.name,
                       subject: reminderSubject.replace(/\{\{guest_name\}\}/g, sample.name),
-                      body: reminderBody.replace(/\{\{guest_name\}\}/g, sample.name).replace(/\{\{deadline\}\}/g, 'October 1st').replace(/\{\{bride_groom\}\}/g, 'Tia & Keshav')
+                      body: reminderBody.replace(/\{\{guest_name\}\}/g, sample.name).replace(/\{\{deadline\}\}/g, '20th September').replace(/\{\{bride_groom\}\}/g, 'Tia & Keshav')
                     });
                   }}
                   className="px-4 py-2 rounded-xl bg-[#223A5E] hover:bg-[#6E8EA9] text-[#B3C7DC] text-xs flex items-center space-x-1 border border-[#6E8EA9]"

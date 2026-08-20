@@ -6,7 +6,7 @@ import { INITIAL_GUESTS, INITIAL_PHOTOS } from './src/data/weddingData.js';
 import { Guest, GalleryPhoto, EmailReminderLog } from './src/types.js';
 
 const app = express();
-const PORT = 3000;
+const DEFAULT_PORT = Number(process.env.PORT) || 3000;
 
 app.use(express.json({ limit: '10mb' }));
 
@@ -121,7 +121,7 @@ app.post('/api/ai/generate-reminder', async (req, res) => {
     try {
       const prompt = `You are helping Tia and Keshav write a friendly wedding RSVP reminder email to their guest "${name}".
 Wedding Date: February 13, 2027 at Salt Rock, South Africa.
-RSVP Deadline: October 1st.
+    RSVP Deadline: 20th of September.
 Days Remaining until RSVP Deadline: ${daysRemaining || 'a few weeks'}.
 Tone requested: ${tone}.
 Additional notes from hosts: ${customNotes || 'None'}.
@@ -155,8 +155,8 @@ Keep it concise (150-200 words), beautiful, and heartwarming. Return JSON with k
   }
 
   // Fallback template when AI is unavailable or no API key
-  const fallbackSubject = `Friendly Reminder: Tia & Keshav's Wedding RSVP (Deadline: Oct 1st)`;
-  const fallbackBody = `Dear ${name},\n\nWe are so excited for our upcoming wedding celebration at Salt Rock on February 13th, 2027!\n\nThis is a gentle reminder to please confirm your RSVP and select your menu preferences by October 1st so we can finalize catering arrangements with Salt Rock Hotel & Country Club.\n\nKindly visit our wedding website to respond.\n\nWith love,\nTia & Keshav`;
+  const fallbackSubject = `Friendly Reminder: Tia & Keshav's Wedding RSVP (Deadline: Sep 20th)`;
+  const fallbackBody = `Dear ${name},\n\nWe are so excited for our upcoming wedding celebration at Salt Rock on February 13th, 2027!\n\nThis is a gentle reminder to please confirm your RSVP and select your menu preferences by 20th September so we can finalize catering arrangements with Salt Rock Hotel & Country Club.\n\nKindly visit our wedding website to respond.\n\nWith love,\nTia & Keshav`;
 
   res.json({ success: true, subject: fallbackSubject, body: fallbackBody });
 });
@@ -177,7 +177,7 @@ app.post('/api/reminders/send', (req, res) => {
     
     const personalizedBody = (templateBody || "Hi {{guest_name}}, please confirm your RSVP!")
       .replace(/\{\{guest_name\}\}/g, guest.name)
-      .replace(/\{\{deadline\}\}/g, 'October 1st')
+      .replace(/\{\{deadline\}\}/g, '20th September')
       .replace(/\{\{bride_groom\}\}/g, 'Tia & Keshav');
 
     // Update guest tracking info
@@ -251,7 +251,7 @@ async function startServer() {
   if (process.env.NODE_ENV !== 'production') {
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
-      server: { middlewareMode: true },
+      server: { middlewareMode: true, hmr: false },
       appType: 'spa'
     });
     app.use(vite.middlewares);
@@ -263,9 +263,23 @@ async function startServer() {
     });
   }
 
-  app.listen(PORT, '0.0.0.0', () => {
-    console.log(`Server is running on http://0.0.0.0:${PORT}`);
-  });
+  const listenOnPort = (port: number) => {
+    const server = app.listen(port, '0.0.0.0', () => {
+      console.log(`Server is running on http://0.0.0.0:${port}`);
+    });
+
+    server.on('error', (err: NodeJS.ErrnoException) => {
+      if (err.code === 'EADDRINUSE') {
+        console.warn(`Port ${port} is in use, trying ${port + 1}...`);
+        listenOnPort(port + 1);
+        return;
+      }
+
+      throw err;
+    });
+  };
+
+  listenOnPort(DEFAULT_PORT);
 }
 
 startServer();
